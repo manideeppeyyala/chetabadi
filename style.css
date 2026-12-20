@@ -50,3 +50,12 @@ html{overflow-x:clip}
 #app{overflow-x:clip}
 :lang(en) .line{font-size:18px}:lang(en) .line.curse{font-size:20px}
 @media(max-height:700px){.scene{height:37dvh}main{gap:10px}.mantra{min-height:120px;padding:6px 10px}.line,:lang(en) .line{font-size:16px}.line.curse,:lang(en) .line.curse{font-size:18px}.tray .btn{padding:0 2px;font-size:14px}.tray .i{font-size:24px}.btn{min-height:50px}}
+.ember{animation:ember 1.1s ease-in-out infinite alternate}@keyframes ember{from{opacity:.45}to{opacity:1}}
+.jaw{transform-origin:200px 152px}.talk .jaw{animation:jaw .17s ease-in-out infinite alternate}@keyframes jaw{from{transform:scaleY(.5)}to{transform:scaleY(1.2)}}
+.talk .arm{animation-duration:.7s}.boom .mantrik{animation:loom 1.4s ease-out}@keyframes loom{35%{transform:translateX(-50%) scale(1.45)}100%{transform:translateX(-50%) scale(1)}}
+.doll{filter:drop-shadow(0 0 14px #d6301870)}.who .mantrik{height:min(30dvh,250px)}
+.spell{text-align:center;background:#12060ae8;border-radius:8px;padding:12px}
+.live{background:var(--kumkum);border-color:var(--haldi);animation:ember .6s infinite alternate}
+.row .btn{min-width:0}
+.text{background:none;border:0;color:var(--haldi);font:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
+.scene .doll{height:45%}

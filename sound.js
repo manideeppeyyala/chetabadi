@@ -1,5 +1,5 @@
 // Every effect is synthesised in the browser. Voices are only real recordings (see VOICES in mantras.js).
-let ac,out,wet,noiseBuf,muted=false,voice,timer;
+let ac,out,wet,noiseBuf,muted=false,timer;
 function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=muted?0:.8;const lim=ac.createDynamicsCompressor();out.connect(lim).connect(ac.destination);
   noiseBuf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const ir=ac.createBuffer(2,ac.sampleRate*2.6,ac.sampleRate);for(let c=0;c<2;c++){const q=ir.getChannelData(c);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/q.length,3)}
@@ -24,7 +24,34 @@ const FX={
 };
 function ambience(){if(timer)return;ctx();const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();n.buffer=noiseBuf;n.loop=true;f.type='bandpass';f.frequency.value=420;f.Q.value=2.5;g.gain.value=.11;l.frequency.value=.13;lg.gain.value=240;l.connect(lg).connect(f.frequency);n.connect(f).connect(g).connect(out);n.start();l.start();
  for(const h of[49,52]){const o=ac.createOscillator(),q=ac.createGain();o.type='triangle';o.frequency.value=h;q.gain.value=.12;o.connect(q).connect(out);o.start()}
- let bag=[];const tick=()=>{if(!document.hidden&&!muted){if(!bag.length)bag=['howl','caw','owl','thunder','creak','caw','heart','cackle','bell','howl'].sort(()=>Math.random()-.5);const k=bag.pop();if(k==='caw')flock(3);if(k==='thunder')lightning();FX[k]()}timer=setTimeout(tick,3200+Math.random()*3800)};timer=setTimeout(tick,1200)}
-function speak(id){const src=window.VOICES[id];if(!src||muted)return;voice?.pause();voice=new Audio(src);voice.play().catch(()=>{})}
-function setMute(m){muted=m;if(m)voice?.pause();if(out)out.gain.value=m?0:.8}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){ac?.suspend();voice?.pause()}else ac?.resume()});
+ let bag=[];const tick=()=>{if(!document.hidden&&!muted&&!mic){if(!bag.length)bag=['howl','caw','owl','thunder','creak','caw','heart','cackle','bell','howl'].sort(()=>Math.random()-.5);const k=bag.pop();if(k==='caw')flock(3);if(k==='thunder')lightning();FX[k]()}timer=setTimeout(tick,3200+Math.random()*3800)};timer=setTimeout(tick,1200)}
+
+/* ---------- voices: recording first, else the device's own speaking voice ---------- */
+const synth=window.speechSynthesis;synth?.getVoices();
+const MALE=/rishi|mohan|male|ravi|prabhat|daniel|madhur/i,FEMALE=/female|geeta|shruti|veena|tara|heera|neerja|samantha|isha/i;
+function deviceVoice(lang){const all=(synth?.getVoices()||[]).filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(lang));
+ const local=all.filter(v=>v.localService),pool=local.length?local:all,ind=pool.filter(v=>/in$/i.test(v.lang)),use=ind.length?ind:pool;
+ const fem=v=>FEMALE.test(v.name),male=v=>!fem(v)&&MALE.test(v.name);return use.find(S.who==='f'?fem:male)||use[0]}
+let turn=0,chain=Promise.resolve(),current=null;
+function hush(){turn++;chain=Promise.resolve();synth?.cancel();try{current?.stop()}catch{}current=null;talking(false)}
+function talking(on){document.querySelector('.scene')?.classList.toggle('talk',on);if(out&&!muted)out.gain.setTargetAtTime(on?.28:.8,ac.currentTime,.12)}
+async function decode(data){return ctx().decodeAudioData(data)}
+const clips={};
+async function clip(id){const src=VOICES[`${id}-${S.who}`]||VOICES[id];if(!src)return null;
+ try{return clips[src]??=await decode(await (await fetch(src)).arrayBuffer())}catch{return null}}
+function play(buf){return new Promise(done=>{const c=ctx(),n=c.createBufferSource(),g=c.createGain(),e=c.createGain();n.buffer=buf;g.gain.value=1.1;e.gain.value=.7;n.connect(g).connect(c.destination);n.connect(e).connect(wet);n.onended=done;current=n;n.start()})}
+function utter(text){return new Promise(done=>{const v=deviceVoice(S.lang);if(!v)return done();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;
+ const f=S.who==='f';u.pitch=f?(FEMALE.test(v.name)?.85:1.25):(MALE.test(v.name)&&!FEMALE.test(v.name)?.6:.2);u.rate=f?.85:.75;
+ const stop=setTimeout(done,12000);u.onend=u.onerror=()=>{clearTimeout(stop);done()};window._u=u;synth.speak(u)})}
+// Lines wait for each other, so quick taps never cut a mantra off.
+function speak(id,text,rec){const my=turn;return chain=chain.then(async()=>{if(my!==turn||muted)return;const b=rec||await clip(id);if(my!==turn||muted)return;talking(true);await(b?play(b):utter(text));if(my===turn)talking(false)})}
+
+/* ---------- microphone: the recording stays in memory on this device ---------- */
+let mic,asking=false;
+async function startMic(onstop){if(asking)return;asking=true;let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}finally{asking=false}const parts=[];mic=new MediaRecorder(stream);
+ mic.ondataavailable=e=>parts.push(e.data);const limit=setTimeout(stopMic,20000);
+ mic.onstop=()=>{clearTimeout(limit);stream.getTracks().forEach(t=>t.stop());const keep=!mic.dropped;mic=null;if(out)out.gain.value=muted?0:.8;if(keep)onstop(new Blob(parts,{type:parts[0]?.type}))};
+ if(out)out.gain.value=0;mic.start()}
+function stopMic(drop){if(mic?.state==='recording'){mic.dropped=drop===true;mic.stop()}}
+function setMute(m){muted=m;if(m)hush();if(out)out.gain.value=m?0:.8}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();stopMic(true);ac?.suspend()}else ac?.resume()});

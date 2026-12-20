@@ -19,15 +19,30 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 4. **Photo:** pick a photo, then drag, resize or turn it to fit the doll's face. Two-finger pinch also resizes. A name is optional.
 5. **Mantra type:** good (మంచి), normal (మామూలు) or boothu (బూతు).
 6. **Category:** biryani, farts, phone, wedding, office, sleep, or write your own.
-7. **Ritual:** drop lemon, chilli, clove or feather on the doll. Each of the first three drops reveals a line of the mantra, then **స్వాహా!** unlocks.
-8. **Finish:** the official antidote is to buy the friend a biryani.
+7. **Sub-category:** for normal and boothu mantras, each category asks what the mantra is for (table below). Good mantras skip this step.
+8. **Voice:** let the mantrik speak, record your own voice (up to 20 seconds), or add an audio file. You can listen, record again, or ask for a different mantra.
+9. **Ritual:** drop lemon, chilli, clove or feather on the doll. Each of the first three drops reveals and speaks a line. **స్వాహా!** unlocks when the mantra has been spoken.
+10. **Finish:** the official antidote is to buy the friend a biryani.
+
+### Sub-categories
+
+| Category | Sub-categories |
+|---|---|
+| బిర్యానీ | ముక్క దొరకకుండా ఉండడానికి, తినేటప్పుడు పరువు పోవడానికి, ఆకలితో మాడిపోవడానికి |
+| పిత్తులు | తిన్న వెంటనే పిత్తులు రావడానికి, జనంలో పరువు పోవడానికి, బాత్రూమ్ కష్టాలకు |
+| ఫోన్ | ఫోన్ పని చెయ్యకుండా ఉండడానికి, తప్పు మెసేజ్‌లు వెళ్ళడానికి, రీల్స్ పిచ్చి వదలడానికి |
+| పెళ్ళి | పెళ్ళి ఆగిపోవడానికి, పెళ్ళి కాకుండా ఉండడానికి, పెళ్ళిలో పరువు పోవడానికి |
+| ఆఫీసు | బాస్‌కి దొరికిపోవడానికి, మీటింగ్‌లో పరువు పోవడానికి, పని పెరిగిపోవడానికి |
+| నిద్ర | నిద్ర పట్టకుండా ఉండడానికి, గురకతో పరువు పోవడానికి, పీడకలలు రావడానికి |
 
 ## Features
 
-- 36 mantras, each in Telugu and English: 6 categories x 3 types x 2. Picking a category again gives its other mantra.
+- 84 mantras, each in Telugu and English: 12 good, 36 normal and 36 boothu.
 - 3 nonsense opening chants, including "ఓం భూం బుష్ బుడ్డింగ్ బ్లాంక్ బుద్ధిష్కా".
 - Night scene with a blood moon, banyan tree, graves, fog and flying crows.
-- Two animated mantriks with moving eyes and arms, and two fires.
+- Two animated mantriks (horned male, wild-haired female) with glowing eyes, claws and fangs. Their mouths move while they speak.
+- A cursed cloth doll with a stitched mouth, pins, claws and a skull charm. The photo sits inside its stitched hood.
+- Spoken mantras: a deeper voice for the male mantrik and a higher one for the female. Other sounds get quieter while they speak.
 - Sounds: wind, low drone, howls, crow caws, owl, thunder, creaking door, heartbeat, cackle, bell, drums, boing and farts. All are generated in the browser, so there are no sound files.
 - Sound button to mute everything. Sound pauses when the tab is hidden.
 - Crows and animation are switched off for people whose device asks for reduced motion.
@@ -40,25 +55,32 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 
 ## Privacy
 
-The photo is processed inside the browser and is never uploaded or saved. Closing or refreshing the page removes it. The site has no accounts, database or analytics. Fonts are loaded from Google Fonts.
+The photo is processed inside the browser and is never uploaded or saved. Voice recordings are handled the same way. Closing or refreshing the page removes both. For the default voice, voices installed on the device are preferred; if a browser offers only an online voice, the mantra text, including the name, goes to that browser's speech service. The site has no accounts, database or analytics. Fonts are loaded from Google Fonts.
 
-## Adding voice recordings
+## Voices
 
-There are no voices yet, and no AI voices are used. To add real recordings:
+For each line the site uses the first of these it finds:
 
-1. Put the file in `audio/`, for example `audio/biryani-n1.m4a`.
-2. List it in `VOICES` at the bottom of `mantras.js`:
+1. The visitor's own recording or audio file (for the mantra line only).
+2. A recording listed in `VOICES`.
+3. The phone or computer's own default speaking voice.
+
+The default voice depends on the device. Many devices have only one Telugu voice, so the male and female mantriks share it at different pitches. If a device has no Telugu voice, the site says so and suggests recording.
+
+### Adding permanent recordings
+
+1. Read the lines and ids in [VOICE-SCRIPT.md](VOICE-SCRIPT.md).
+2. Put the files in `audio/`.
+3. List them in `VOICES` at the bottom of `mantras.js`:
 
 ```js
 window.VOICES = {
-  'chant': 'audio/chant.m4a',            // opening chant (one clip for all three chants)
-  'target': 'audio/target.m4a',          // "ఓ బొమ్మా!" line
-  'biryani-n1': 'audio/biryani-n1.m4a',  // one mantra, by its id
-  'swaha': 'audio/swaha.m4a'             // final స్వాహా
+  'chant-1': 'audio/chant-1.m4a',                  // same clip for both mantriks
+  'swaha-m': 'audio/swaha-m.m4a',                  // male only
+  'swaha-f': 'audio/swaha-f.m4a',                  // female only
+  'wedding-stop-s1': 'audio/wedding-stop-s1.m4a'   // one mantra
 };
 ```
-
-Mantra ids are the first item of each entry in `mantras.js`: `g` is good, `n` is normal, `s` is boothu.
 
 ## Files
 
@@ -70,6 +92,7 @@ Mantra ids are the first item of each entry in `mantras.js`: `g` is good, `n` is
 | `scene.js` | Background, crows, lightning, mantriks and fire |
 | `sound.js` | Sound effects and voice playback |
 | `app.js` | Screens, text in both languages, photo adjuster |
+| `VOICE-SCRIPT.md` | Every line and id, for recording voices |
 | `audio/` | Real voice recordings go here |
 
 ## Run it locally
@@ -84,9 +107,17 @@ Then open http://localhost:5188.
 
 ## Testing status
 
-Played through in a desktop browser at phone size: language, photo adjust, ritual, finish and sound output. Not yet tested on a real iPhone or Android phone.
+Played through in desktop Chrome at phone size: language, photo adjust, sub-categories, ritual, finish, sound output, both mantriks speaking in Telugu and English, and recording with a simulated microphone. Not yet tested on a real iPhone or Android phone.
 
 ## Changes
+
+### 20 December 2026: voices and scarier characters
+
+- Mantriks now speak the mantras aloud.
+- Added sub-categories and grew from 36 to 84 mantras.
+- Added the voice step: default voice, record your own, or add an audio file.
+- Redrew the doll and both mantriks to be much scarier.
+- Added the voice recording script.
 
 ### 20 December 2026: first version
 
