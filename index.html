@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090307"><title>సరదా చేతబడి</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mandali&family=Ramabhadra&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="bg"></div>
+<header><button id="back" hidden></button><button id="mute" aria-pressed="false">🔊</button></header>
+<main id="app"></main>
+<template id="doll-t">
+<svg class="doll" viewBox="0 0 300 400" role="img" aria-label="Doll">
+ <defs><clipPath id="face"><circle cx="150" cy="122" r="80"/></clipPath>
+ <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d9a766"/><path d="M0 4h8M4 0v8" stroke="#bd8746" stroke-width="1"/></pattern></defs>
+ <g stroke="#2b1520" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M112 318 96 378q20 16 42 2l8-56M188 318l16 60q-20 16-42 2l-8-56" fill="url(#weave)"/>
+  <path d="M104 226 38 196q-20 14-12 36l76 34M196 226l66-30q20 14 12 36l-76 34" fill="url(#weave)"/>
+  <path d="M106 206h88l16 116q-60 26-120 0Z" fill="url(#weave)"/>
+  <path d="M92 60 70 22l36 20L112 6l26 32L152 2l14 36 26-30 4 36 34-18-20 36" fill="#c3272b"/>
+  <circle cx="150" cy="122" r="84" fill="url(#weave)"/></g>
+ <g clip-path="url(#face)"><g id="blank" fill="none" stroke="#2b1520" stroke-width="7" stroke-linecap="round"><path d="m108 98 20 20m0-20-20 20M172 98l20 20m0-20-20 20M112 156q38 26 76 0M130 158v14M150 162v14M170 158v14"/></g><image id="photo" preserveAspectRatio="none"/></g>
+ <circle cx="150" cy="122" r="84" fill="none" stroke="#2b1520" stroke-width="6"/>
+ <circle cx="150" cy="122" r="77" fill="none" stroke="#fff3d0" stroke-width="3" stroke-dasharray="9 8"/>
+ <path d="M150 284c-40-26-22-50 0-32 22-18 40 6 0 32Z" fill="#c3272b" stroke="#2b1520" stroke-width="4"/>
+ <path d="M150 292v28M143 300h14M143 311h14" stroke="#2b1520" stroke-width="3.5"/>
+</svg></template>
+<script src="mantras.js"></script><script src="scene.js"></script><script src="sound.js"></script><script src="app.js"></script>
+</body></html>

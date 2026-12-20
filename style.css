@@ -1,0 +1,52 @@
+:root{--haldi:#ffc22e;--ink:#12060a;--kumkum:#b3161b;--rice:#f7e6c4;--ash:#cdb6a4;--panel:#1d0a11}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:#090307;color-scheme:dark}
+body{margin:0;min-height:100dvh;color:var(--rice);font:19px/1.6 Mandali,"Kohinoor Telugu","Noto Sans Telugu",sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden}#bg>svg{width:100%;height:100%;display:block}
+.fog{-webkit-mask:linear-gradient(transparent,#000 45%,transparent);mask:linear-gradient(transparent,#000 45%,transparent);position:absolute;left:-50%;bottom:-8%;width:200%;height:42%;background:radial-gradient(ellipse at 25% 70%,#b98f8538,transparent 45%),radial-gradient(ellipse at 70% 60%,#b98f8530,transparent 48%);animation:drift 19s ease-in-out infinite alternate}.fog.two{bottom:8%;animation-duration:27s;animation-direction:alternate-reverse}
+#flash{position:absolute;inset:0;background:#ffd9c2;opacity:0}#flash.on{animation:flash .9s ease-out}
+.crow{position:absolute;left:0;width:calc(86px*var(--s));animation:fly linear forwards}.crow.rev{animation-name:flyrev}.crow svg{display:block;width:100%;overflow:visible}
+.wing{transform-origin:56px 32px;animation:flap .3s ease-in-out infinite alternate}
+header{display:flex;justify-content:space-between;padding:12px 16px 0;max-width:520px;width:100%;margin:0 auto}
+header #mute{margin-left:auto}header button{min-height:44px;min-width:44px;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:8px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:16px}
+h1,h2,.btn,.line{font-family:Ramabhadra,"Kohinoor Telugu",sans-serif;font-weight:400}
+h1{font-size:clamp(48px,16vw,82px);line-height:1.25;margin:0;color:var(--haldi);text-align:center;text-shadow:0 4px 0 #7c0d12,0 8px 0 #12060a}
+h2{font-size:30px;line-height:1.4;margin:0;text-wrap:balance;text-shadow:0 2px 6px #000}p{margin:0}
+.btn{min-height:56px;padding:9px 18px;border:2px solid #7d3328;border-radius:8px;background:var(--panel);color:var(--rice);font-size:21px;line-height:1.35;cursor:pointer;text-align:center}
+.btn:active{transform:scale(.97)}.btn.main{background:var(--kumkum);border-color:var(--haldi);color:#fff3dc}.btn:disabled{background:#33151a;border-color:#5a2a2a;color:#a98b80;cursor:default}
+@media(hover:hover){.btn:not(:disabled):hover{border-color:var(--haldi)}}
+:focus-visible{outline:3px solid var(--haldi);outline-offset:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stack{display:grid;gap:12px}
+.btn small{display:block;font:16px/1.5 Mandali,sans-serif;color:var(--ash)}.btn .i{font-size:30px;display:block;line-height:1.3}
+.who{padding:0 0 10px;overflow:hidden;background:#3a0d12}.who .mantrik{width:100%;height:min(27dvh,230px);display:block}.who span{display:block;position:relative}
+.rules{background:var(--panel);border:2px solid #7d3328;border-radius:8px;padding:18px 20px;display:grid;gap:12px}
+.doll{display:block;width:min(70vw,38dvh,290px);margin:0 auto;overflow:visible;touch-action:manipulation}.adjust .doll{cursor:grab;touch-action:none}
+.home .doll{width:min(52vw,210px);animation:sway 3s ease-in-out infinite;transform-origin:50% -20%}
+label{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:12px}
+input[type=range]{width:100%;height:32px;accent-color:var(--haldi)}
+input[type=text],textarea{width:100%;font:inherit;color:var(--rice);background:var(--panel);border:2px solid #7d3328;border-radius:8px;padding:9px 14px}::placeholder{color:#b79a8c}
+.err{color:#ffb09a}.err:empty{display:none}
+.scene{position:relative;height:min(44dvh,380px)}
+.scene .mantrik{position:absolute;top:0;left:50%;width:min(112vw,470px);transform:translateX(-50%);max-height:92%}
+.scene .doll{position:absolute;bottom:0;left:50%;width:auto;height:52%;margin:0;translate:-50% 0;cursor:pointer}
+.fire{position:absolute;bottom:0;left:3%;height:38%}.fire+.fire{left:auto;right:3%}.fl{transform-origin:50% 90%;animation:flick .33s ease-in-out infinite alternate}
+.arm{transform-origin:112px 226px;animation:arm 2.2s ease-in-out infinite alternate}.pupil{animation:look 3.5s steps(1) infinite}
+.mantra{min-height:150px;text-align:center;display:grid;align-content:center;gap:6px;background:#12060ae0;border-radius:8px;padding:10px 12px}
+.line{font-size:20px;line-height:1.45;animation:pop .35s}.line.curse{color:var(--haldi);font-size:24px}
+.drop{position:absolute;top:0;font-size:34px;pointer-events:none;animation:fall 1s ease-in forwards}
+.tray{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tray .btn{padding:4px 2px;font-size:15px}
+.wiggle .doll{animation:wig .45s}.boom .doll{animation:spin 1.3s}.boom .fl{animation-duration:.12s;scale:1.5}.boom .arm{animation-duration:.25s}
+.done{text-align:center;background:#12060ae0;border-radius:8px;padding:14px}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes fall{0%{transform:translateY(-30px)}80%{opacity:1}100%{transform:translateY(38dvh) rotate(400deg);opacity:0}}
+@keyframes wig{25%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}@keyframes spin{40%{transform:translateY(-40px) rotate(200deg) scale(1.15)}100%{transform:rotate(360deg)}}
+@keyframes fly{from{transform:translateX(-160px)}to{transform:translate(calc(100vw + 60px),var(--dy))}}@keyframes flyrev{from{transform:translateX(calc(100vw + 60px)) scaleX(-1)}to{transform:translate(-160px,var(--dy)) scaleX(-1)}}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.6)}}@keyframes drift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+@keyframes flash{0%{opacity:0}10%{opacity:.55}100%{opacity:0}}@keyframes flick{from{transform:scale(1,.9) skewX(-4deg)}to{transform:scale(.94,1.1) skewX(5deg)}}
+@keyframes arm{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}@keyframes look{0%,100%{transform:none}35%{transform:translateX(-7px)}65%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){*,:before{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+html{overflow-x:clip}
+#app{overflow-x:clip}
+:lang(en) .line{font-size:18px}:lang(en) .line.curse{font-size:20px}
+@media(max-height:700px){.scene{height:37dvh}main{gap:10px}.mantra{min-height:120px;padding:6px 10px}.line,:lang(en) .line{font-size:16px}.line.curse,:lang(en) .line.curse{font-size:18px}.tray .btn{padding:0 2px;font-size:14px}.tray .i{font-size:24px}.btn{min-height:50px}}
