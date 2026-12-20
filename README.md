@@ -50,7 +50,7 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 
 ## Gifts
 
-The last screen links to a [Topmate page](https://topmate.io/maniajobs/2471122) where visitors can leave a voluntary tip, from ₹16. It is under the ManiaJobs account. It is not a charity donation and nothing is sold. Payment details are entered on Topmate, never on this site.
+The gift section is hidden for now. When `GIFT` in `app.js` holds a Topmate link, the last screen shows a button where visitors can leave a voluntary tip, from ₹16. It is not a charity donation and nothing is sold. Payment details are entered on Topmate, never on this site.
 
 ## Content rules
 
@@ -143,7 +143,7 @@ Played through in desktop Chrome at phone size: language, photo adjust, sub-cate
 
 ### 20 December 2026: gifts
 
-- The last screen has an optional gift button (₹16 or more) that opens Topmate.
+- Added an optional gift button (₹16 or more) for the last screen. It is hidden until its own Topmate page is ready.
 - Added `thanks.html`, the page a giver gets after paying.
 
 ### 20 December 2026: the owner's voice
