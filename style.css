@@ -76,4 +76,18 @@ html{overflow-x:clip}
 .rise .shout{position:absolute;left:-10px;right:-10px;bottom:0;font:400 clamp(36px,11.5vw,58px)/1.3 Ramabhadra,"Kohinoor Telugu",sans-serif;color:var(--haldi);text-shadow:0 4px 0 #7c0d12,0 0 26px #000;animation:shout .42s ease-in-out infinite alternate}
 @keyframes rise{0%{transform:translate(-50%,70%) scale(.5);opacity:0}25%{opacity:1}55%{transform:translate(-50%,0) scale(1)}62%{transform:translate(calc(-50% - 7px),0) scale(1.04)}68%{transform:translate(calc(-50% + 7px),0) scale(1.06)}74%{transform:translate(calc(-50% - 6px),0) scale(1.08)}80%{transform:translate(calc(-50% + 5px),0) scale(1.1)}100%{transform:translate(-50%,0) scale(1.18)}}
 @keyframes shout{from{transform:scale(.97)}to{transform:scale(1.05)}}
+/* the scene follows the voice: --v is its loudness, 0 to 1 */
+.scene{--v:0}
+.voice .jaw{animation:none;transform:scaleY(calc(.42 + var(--v)*1.15))}
+.voice .arm{animation-duration:1.1s;rotate:calc(var(--v)*-13deg)}
+.voice .mantrik{scale:calc(1 + var(--v)*.045)}
+.voice .fl{scale:1 calc(1 + var(--v)*.55)}
+.voice .ember{animation:none;opacity:calc(.45 + var(--v)*.7)}
+.voice .mantrik{filter:drop-shadow(0 0 calc(6px + var(--v)*26px) #ff3a10)}
+.ha .mantrik{translate:0 -9px;rotate:1.6deg}.ha .doll{rotate:-5deg}
+.scene .mantrik,.scene .doll{transition:translate .07s,rotate .07s}
+.lean .mantrik{animation:lean 1.5s ease-in-out}@keyframes lean{30%,65%{transform:translateX(-50%) translateY(7%) scale(1.16)}}
+.thump{animation:thump .26s}@keyframes thump{25%{transform:translate(-5px,4px)}60%{transform:translate(5px,-3px)}}
+.w{opacity:.28;transition:opacity .12s}.w.lit{opacity:1}
+.line.order .w.lit{color:#fff3dc}
 @media(prefers-reduced-motion:reduce){*,:before{animation-duration:.01ms!important;animation-iteration-count:1!important}}

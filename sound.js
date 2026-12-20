@@ -43,13 +43,22 @@ async function clip(id){const src=VOICES[`${id}-${S.who}`]||VOICES[id];return sr
 let scare=null,speaking=false,girlTurn=0,lastMusic=-1e6;
 async function frighten(kind){const list=SCARES[kind],b=await buffer(list[kind==='girl'?girlTurn++%list.length:0]);if(!b||muted||scare||document.hidden||(speaking&&kind==='girl'))return;
  const n=ac.createBufferSource(),g=bus(kind==='girl'?.75:.6,kind==='girl');n.buffer=b;n.connect(g);scare=n;n.onended=()=>{scare=null};n.start()}
-function loadClips(){for(const src of [...Object.values(VOICES),...Object.values(SCARES).flat()])buffer(src)}
-function play(buf){return new Promise(done=>{const c=ctx(),n=c.createBufferSource(),g=c.createGain(),e=c.createGain();n.buffer=buf;g.gain.value=1.1;e.gain.value=.7;n.connect(g).connect(c.destination);n.connect(e).connect(wet);n.onended=done;current=n;n.start()})}
+const tunedFor=w=>Object.keys(CUES).map(id=>VOICES[`${id}-${w}`]).filter(Boolean);
+function loadClips(){const later=[...tunedFor('m'),...tunedFor('f')];for(const src of [...Object.values(VOICES),...Object.values(SCARES).flat()])if(!later.includes(src))buffer(src)}
+function loadVoice(){for(const src of tunedFor(S.who))buffer(src)}
+// Plays a voice and reports every frame: seconds so far and loudness 0..1. The mouth, arms and fire follow it.
+function play(buf,frame){return new Promise(done=>{const c=ctx(),n=c.createBufferSource(),g=c.createGain(),e=c.createGain(),an=c.createAnalyser(),d=new Float32Array(512);
+ n.buffer=buf;g.gain.value=1.1;e.gain.value=.7;n.connect(g).connect(c.destination);n.connect(e).connect(wet);n.connect(an);an.fftSize=512;
+ const start=c.currentTime,sc=document.querySelector('.scene');let live=true,soft=0;
+ const tick=()=>{if(!live)return;an.getFloatTimeDomainData(d);let x=0;for(const v of d)x+=v*v;soft=Math.max(Math.min(1,Math.sqrt(x/d.length)*2.7),soft*.8);sc?.style.setProperty('--v',soft.toFixed(2));frame?.(c.currentTime-start-(c.outputLatency||0),soft);requestAnimationFrame(tick)};
+ sc?.classList.add('voice');
+ n.onended=()=>{live=false;sc?.style.setProperty('--v',0);sc?.classList.remove('voice');done()};
+ current={stop(){g.gain.setTargetAtTime(0,c.currentTime,.05);e.gain.setTargetAtTime(0,c.currentTime,.05);n.stop(c.currentTime+.22)}};n.start();requestAnimationFrame(tick)})}
 function utter(text){return new Promise(done=>{const v=deviceVoice(S.lang);if(!v)return done();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;
  const f=S.who==='f';u.pitch=f?(FEMALE.test(v.name)?.85:1.25):(MALE.test(v.name)&&!FEMALE.test(v.name)?.6:.2);u.rate=f?.85:.75;
  const stop=setTimeout(done,12000);u.onend=u.onerror=()=>{clearTimeout(stop);done()};window._u=u;synth.speak(u)})}
 // Lines wait for each other, so quick taps never cut a mantra off.
-function speak(id,text){const my=turn;return chain=chain.then(async()=>{if(my!==turn||muted)return;const b=await clip(id);if(my!==turn||muted)return;talking(true);await(b?play(b):text&&utter(text));if(my===turn)talking(false)})}
+function speak(id,text,frame){const my=turn;return chain=chain.then(async()=>{if(my!==turn||muted)return;const b=await clip(id);if(my!==turn||muted)return;talking(true);await(b?play(b,(t,v)=>{if(my===turn)frame?.(t,v)}):text&&utter(text));if(my===turn)talking(false)})}
 
 function setMute(m){muted=m;if(m){hush();entrance.pause()}if(out)out.gain.value=m?0:.8}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();ac?.suspend()}else ac?.resume()});

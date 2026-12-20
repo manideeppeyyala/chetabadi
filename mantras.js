@@ -90,13 +90,13 @@ window.STEPS = [
    spicy:{te:'నిమ్మకాయలు తీసుకొని మంటల్లో దెంగు!',en:'Take the lemons and chuck them in the bloody fire!'}},
   {id:'chilli',icon:'🌶️',
    normal:{te:'ఇప్పుడు మిరపకాయలు మంటల్లో వెయ్యి!',en:'Now throw the chillies in the fire!'},
-   spicy:{te:'మిరపకాయలు కూడా మంటల్లో దెంగు, పొగ రావాలి!',en:'Chuck the damn chillies in too, I want smoke!'}},
+   spicy:{te:'మిరపకాయలు మంటల్లో వేసావా?',en:'Have you chucked the chillies in the fire yet?'}},
   {id:'clove',icon:'🟤',
    normal:{te:'బిర్యానీలో మిగిలిన లవంగాలు మంటల్లో వెయ్యి!',en:'Throw in the cloves left over from the biryani!'},
    spicy:{te:'ఒరేయ్ సన్నాసి, లవంగాలు కూడా మంటల్లో దెంగు!',en:'Oi, you clown, chuck the bloody cloves in too!'}},
   {id:'feather',icon:'🪶',
    normal:{te:'చివరిగా కాకి ఈక మంటల్లో వెయ్యి!',en:'Last one, throw the crow feather in the fire!'},
-   spicy:{te:'కాకి ఈక పీకి మంటల్లో దెంగు!',en:'Pluck that crow feather and chuck it in the damn fire!'}}
+   spicy:{te:'కాకి ఈక ఒకటి పీకి మంటల్లో దెంగు!',en:'Pluck that crow feather and chuck it in the damn fire!'}}
 ];
 
 // Your recordings. Put files in the audio folder and list them by id (ids are in VOICE-SCRIPT.md).

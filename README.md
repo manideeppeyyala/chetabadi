@@ -60,6 +60,15 @@ The photo is processed inside the browser and is never uploaded or saved. Closin
 
 ## Voices
 
+The ritual uses the site owner's own voice, tuned two ways: deep and giant for the male mantrik, high and ghostly for the female. Recorded so far: all the ritual orders, the three opening chants, the doll line, the final swaha and one wedding mantra. Other mantras still use the device's default voice.
+
+The scene follows the recording. `cues.js` holds the time of each spoken phrase, laugh and effect, so:
+
+- words light up as they are said, and an item can be tapped once its order has been spoken;
+- the mouth, arms, eyes and fire move with the loudness of the voice;
+- the mantrik shakes on each "ha" of a laugh, and the big explosion lands on the word "స్వాహా";
+- if the visitor waits, the mantrik repeats the order.
+
 For each line the site uses the first of these it finds:
 
 1. A recording listed in `VOICES`.
@@ -91,9 +100,10 @@ window.VOICES = {
 | `select-m.mp3` | Choosing the male mantrik |
 | `select-f.mp3` | Choosing the female mantrik |
 | `laka.mp3`, `laka-short.mp3` | After an item burns (full one for the lemon) |
+| `tuned-*.mp3` | The owner's voice in the ritual |
 | `girl-1.mp3` to `girl-4.mp3`, `kanchana.mp3` | Now and then in the background |
 
-These are short film clips supplied by the site owner. The rights belong to their makers.
+Apart from the `tuned-*` files, these are short film clips supplied by the site owner. The rights belong to their makers.
 
 ## Files
 
@@ -105,6 +115,8 @@ These are short film clips supplied by the site owner. The rights belong to thei
 | `scene.js` | Background, crows, lightning, mantriks and fire |
 | `sound.js` | Sound effects and voice playback |
 | `app.js` | Screens, text in both languages, photo adjuster |
+| `cues.js` | Tuned voice files and their timing |
+| `voices.js` | Newer recordings added from the private studio |
 | `VOICE-SCRIPT.md` | Every line and id, for recording voices |
 | `audio/` | Real voice recordings go here |
 
@@ -123,6 +135,12 @@ Then open http://localhost:5188.
 Played through in desktop Chrome at phone size: language, photo adjust, sub-categories, ritual, finish, sound output, and both mantriks speaking in Telugu and English. Not yet tested on a real iPhone or Android phone.
 
 ## Changes
+
+### 20 December 2026: the owner's voice
+
+- Added 15 recorded lines, each tuned for the male and the female mantrik.
+- The ritual now waits for the voice, lights up the words and moves with it.
+- The chilli and feather orders on screen now match what is said.
 
 ### 20 December 2026: film sounds and guided ritual
 

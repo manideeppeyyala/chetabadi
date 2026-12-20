@@ -58,7 +58,7 @@ const go=step=>{hush();S.step=step;render();scrollTo(0,0)};
 const screens={
  lang:()=>[el('h1',{},'సరదా చేతబడి'),doll(),el('div',{className:'row'},btn('తెలుగు',()=>{S.lang='te';ambience();FX.boing();go('rules')},'main'),btn('English',()=>{S.lang='en';ambience();FX.boing();go('rules')}))],
  rules:()=>[el('h2',{},t('rulesH')),el('div',{className:'rules'},...t('rules').map(r=>el('p',{},r))),btn(t('agree'),()=>{FX.thunder();lightning();go('who')},'main')],
- who:()=>[el('h2',{},t('whoH')),el('div',{className:'stack'},...['m','f'].map(g=>{const b=btn('',()=>{S.who=g;go('rise')},'who');b.innerHTML=mantrik(g);b.append(el('span',{},t(g)));return b}))],
+ who:()=>[el('h2',{},t('whoH')),el('div',{className:'stack'},...['m','f'].map(g=>{const b=btn('',()=>{S.who=g;loadVoice();go('rise')},'who');b.innerHTML=mantrik(g);b.append(el('span',{},t(g)));return b}))],
  // The chosen mantrik rises to their own film dialogue. A tap skips it.
  rise(){const sc=el('button',{className:'scene rise',type:'button'});sc.innerHTML=mantrik(S.who)+FIRE+FIRE;sc.append(el('span',{className:'shout'},t('shout')[S.who]));
   const next=()=>{if(S.step==='rise'&&sc.isConnected)go('photo')};sc.onclick=next;
@@ -76,22 +76,46 @@ const screens={
  cat:()=>[el('h2',{},t('catH')),el('div',{className:'row'},...CATEGORIES.map(c=>big(c.icon,c[S.lang],'',()=>{S.cat=c;S.sub=null;c.id==='gas'?FX.fart():FX.boing();if(S.mood==='good'){nextCurse();go('ritual')}else go('sub')}))),btn(t('own'),()=>go('own'))],
  sub:()=>[el('h2',{},t('subH')),el('div',{className:'stack'},...S.cat.subs.map(u=>btn(u[S.lang],()=>{S.sub=u;FX.creak();nextCurse();go('ritual')})))],
  own(){const a=el('textarea',{rows:4,maxLength:120,placeholder:t('ownP'),ariaLabel:t('ownH')});return[el('h2',{},t('ownH')),a,btn(t('go'),()=>{const v=a.value.trim();if(!v)return a.focus();S.curse={id:'own',te:v,en:v};go('ritual')},'main')]},
+ // Everything in the ritual follows the voice: words light up as they are said, and CUES tell the scene when to react.
  ritual(){const m=el('div',{className:'mantra',ariaLive:'polite'}),sc=el('div',{className:'scene'}),level=S.mood==='spicy'?'spicy':'normal';
   sc.innerHTML=mantrik(S.who)+FIRE+FIRE;sc.append(doll());
   const alive=()=>sc.isConnected,show=(...ls)=>m.replaceChildren(...ls.map(([x,c])=>el('p',{className:'line '+(c||'')},x)));
   const add=(c,ms)=>{sc.classList.remove(c);void sc.offsetWidth;sc.classList.add(c);if(ms)setTimeout(()=>sc.classList.remove(c),ms)};
+  const REACT={drum(){FX.drum();add('thump',260)},fire(){add('flare',900)},crows(){flock(5);FX.caw(2)},lean(){add('lean',1500)},bolt(){lightning();FX.thunder();add('thump',300);add('flare',900)}};
+  // Speak a line. ready() runs when its last word is over (the laugh may still be going).
+  const perform=(id,text,cls,{ready,above,hit}={})=>{const cue=CUES[id],words=text.split(' ').map(w=>el('span',{className:'w'},w)),p=el('p',{className:'line '+(cls||'')});
+   words.forEach((w,i)=>p.append(i?' ':'',w));m.replaceChildren(...(above?[el('p',{className:'line'},above)]:[]),p);
+   let isReady=false;const go1=()=>{if(!isReady){isReady=true;ready?.()}};
+   if(!cue){words.forEach(w=>w.classList.add('lit'));go1();return hold(speak(id,text),1800)}
+   const total=cue.say.reduce((n,[a,b])=>n+b-a,0),end=cue.say.at(-1)[1];
+   // start second of each word: by phrase when the counts fit the text on screen, else spread over the whole line
+   const spread=(ws,[a,b])=>{const n=ws.reduce((k,w)=>k+w.textContent.length,0);let k=0;return ws.map(w=>{const x=a+(b-a)*k/n;k+=w.textContent.length;return x})};
+   const known=(cue.words||[]).reduce((k,x)=>k+(x||0),0),free=words.length-known,fits=cue.words&&S.lang==='te'&&(cue.words.includes(null)?free>0:!free);let from=0;
+   const at=fits?cue.say.flatMap((ph,i)=>{const k=cue.words[i]??free;return spread(words.slice(from,from+=k),ph)})
+    :spread(words,[0,total]).map(x=>{for(const[a,b]of cue.say){if(x<=b-a)return a+x;x-=b-a}return end});
+   const hits=[...cue.hits],ha=[...cue.ha];
+   return hold(speak(id,text,(t)=>{words.forEach((w,i)=>{if(t>=at[i])w.classList.add('lit')});
+    while(hits.length&&t>=hits[0][0]){const k=hits.shift()[1];hit?hit(k):REACT[k]()}
+    while(ha.length&&t>=ha[0]){ha.shift();add('ha',170)}
+    if(t>=end)go1()}),1800).then(()=>{words.forEach(w=>w.classList.add('lit'));go1()})};
   sc.querySelector('.doll').onclick=()=>{add('wiggle');FX.boing()};
-  const sw=btn(t('swaha'),()=>{sw.disabled=true;sc.classList.add('boom');lightning();flock(9);FX.thunder();FX.caw(4);[0,.15,.3,.4,.5].forEach(x=>FX.drum(x));FX.cackle(.6);FX.fart(2);hush();speak('swaha',t('swaha'));setTimeout(()=>{if(S.step==='ritual'&&alive())go('done')},2600)},'main');sw.disabled=true;
-  let n=-1;
-  const order=()=>{n++;const s=STEPS[n],x=s[level][S.lang];show([x,'order']);items[n].disabled=false;items[n].classList.add('hot');speak(`step-${s.id}-${level[0]}`,x)};
-  const burn=async i=>{if(i!==n)return;hush();items[i].disabled=true;items[i].classList.remove('hot');throwIn(items[i],sc.querySelectorAll('.fire')[i%2],STEPS[i].icon);
-   FX.drum();FX.drum(.16);await nap(550);if(!alive())return;add('flare');add('wiggle');lightning();if(i%2)flock(4);show([t('laka'),'curse']);
+  const sw=btn(t('swaha'),async()=>{sw.disabled=true;sw.classList.remove('hot');hush();let blown=false;
+   const blast=()=>{if(blown||!alive())return;blown=true;sc.classList.add('boom');lightning();flock(9);FX.thunder();FX.caw(4);[0,.15,.3,.4,.5].forEach(x=>FX.drum(x));setTimeout(()=>{if(alive()){FX.cackle();FX.fart(1.3)}},1500)};
+   add('flare');if(muted||!CUES.swaha)blast();
+   await perform('swaha',t('swaha'),'curse',{hit:k=>k==='bolt'?blast():REACT[k]()});if(!alive())return;blast();await nap(1500);if(S.step==='ritual'&&alive())go('done')},'main');sw.disabled=true;
+  let n=-1,nudge;
+  const order=()=>{n++;const i=n,s=STEPS[i],x=s[level][S.lang],id=`step-${s.id}-${level[0]}`;items[i].classList.add('hot');
+   const open=()=>{if(i===n&&alive())items[i].disabled=false};
+   const wait=k=>{clearTimeout(nudge);if(k<2)nudge=setTimeout(()=>{if(i!==n||!alive()||items[i].disabled||document.hidden)return;const other=VOICES[`nudge-${s.id}-${S.who}`]&&level==='spicy';perform(other?`nudge-${s.id}`:id,x,'order').then(()=>{if(i===n&&!items[i].disabled)wait(k+1)})},7000)};
+   perform(id,x,'order',{ready:open}).then(()=>{if(i===n&&!items[i].disabled)wait(0)})};
+  const burn=async i=>{if(i!==n||items[i].disabled)return;clearTimeout(nudge);hush();items[i].disabled=true;items[i].classList.remove('hot');throwIn(items[i],sc.querySelectorAll('.fire')[i%2],STEPS[i].icon);
+   FX.drum();FX.drum(.16);await nap(550);if(!alive())return;add('flare');add('wiggle');lightning();if(i%2)flock(4);show([t('laka'),'curse lit']);
    await hold(speak(i?'laka-short':'laka'),1800);if(!alive())return;sc.classList.remove('flare');i<STEPS.length-1?order():finish()};
-  const finish=async()=>{FX.bell();show([fill(t('target'))]);await hold(speak('target',fill(t('target'))),1800);if(!alive())return;
-   show([fill(t('target'))],[curseText(),'curse']);FX.heart();await hold(speak(S.curse.id,curseText()),2500);if(alive()){sw.disabled=false;sw.classList.add('hot')}};
+  const finish=async()=>{FX.bell();const x=fill(t('target'));await perform('target',x);if(!alive())return;
+   FX.heart();await hold(perform(S.curse.id,curseText(),'curse',{above:x}),2500);if(alive()){sw.disabled=false;sw.classList.add('hot')}};
   const items=STEPS.map((s,i)=>{const b=big(s.icon,t('items')[i],'',()=>burn(i));b.disabled=true;return b});
   const c=CHANTS[Math.floor(Math.random()*CHANTS.length)];show([c[S.lang]]);
-  setTimeout(async()=>{if(!alive())return;FX.bell();await hold(speak(c.id,c[S.lang]),1800);if(alive())order()},400);
+  setTimeout(async()=>{if(!alive())return;FX.bell();await perform(c.id,c[S.lang]);if(alive())order()},400);
   return[sc,m,el('div',{className:'tray'},...items),sw]},
  done:()=>[doll(),el('div',{className:'done stack'},el('h2',{},t('doneH')),el('p',{},fill(t('doneP')))),btn(t('again'),()=>go('cat'),'main'),btn(t('other'),()=>{Object.assign(S,{img:null,name:''});go('photo')})]
 };
