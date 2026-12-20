@@ -1,6 +1,6 @@
 // Every effect is synthesised in the browser. Voices are only real recordings (see VOICES in mantras.js).
 let ac,out,wet,noiseBuf,muted=false,timer;
-function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=muted?0:.8;const lim=ac.createDynamicsCompressor();out.connect(lim).connect(ac.destination);
+function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=muted?0:entrance.paused?.8:.25;const lim=ac.createDynamicsCompressor();out.connect(lim).connect(ac.destination);
   noiseBuf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const ir=ac.createBuffer(2,ac.sampleRate*2.6,ac.sampleRate);for(let c=0;c<2;c++){const q=ir.getChannelData(c);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.pow(1-i/q.length,3)}
   wet=ac.createConvolver();wet.buffer=ir;const w=ac.createGain();w.gain.value=.4;wet.connect(w).connect(out)}
@@ -24,7 +24,7 @@ const FX={
 };
 function ambience(){if(timer)return;ctx();const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();n.buffer=noiseBuf;n.loop=true;f.type='bandpass';f.frequency.value=420;f.Q.value=2.5;g.gain.value=.11;l.frequency.value=.13;lg.gain.value=240;l.connect(lg).connect(f.frequency);n.connect(f).connect(g).connect(out);n.start();l.start();
  for(const h of[49,52]){const o=ac.createOscillator(),q=ac.createGain();o.type='triangle';o.frequency.value=h;q.gain.value=.12;o.connect(q).connect(out);o.start()}
- let bag=[];const tick=()=>{if(!document.hidden&&!muted&&!mic){if(!bag.length)bag=['howl','caw','owl','thunder','creak','caw','heart','cackle','bell','howl'].sort(()=>Math.random()-.5);const k=bag.pop();if(k==='caw')flock(3);if(k==='thunder')lightning();FX[k]()}timer=setTimeout(tick,3200+Math.random()*3800)};timer=setTimeout(tick,1200)}
+ let bag=[];const tick=()=>{if(!document.hidden&&!muted&&!mic){if(!bag.length)bag=['howl','caw','owl','thunder','creak','caw','heart','cackle','bell','howl'].sort(()=>Math.random()-.5);const k=bag.pop();if(k==='caw')flock(3);if(k==='thunder')lightning();FX[k]()}timer=setTimeout(tick,3200+Math.random()*3800)};timer=setTimeout(tick,4500)}
 
 /* ---------- voices: recording first, else the device's own speaking voice ---------- */
 const synth=window.speechSynthesis;synth?.getVoices();
@@ -34,7 +34,7 @@ function deviceVoice(lang){const all=(synth?.getVoices()||[]).filter(v=>v.lang.r
  const fem=v=>FEMALE.test(v.name),male=v=>!fem(v)&&MALE.test(v.name);return use.find(S.who==='f'?fem:male)||use[0]}
 let turn=0,chain=Promise.resolve(),current=null;
 function hush(){turn++;chain=Promise.resolve();synth?.cancel();try{current?.stop()}catch{}current=null;talking(false)}
-function talking(on){document.querySelector('.scene')?.classList.toggle('talk',on);if(out&&!muted)out.gain.setTargetAtTime(on?.28:.8,ac.currentTime,.12)}
+function talking(on){document.querySelector('.scene')?.classList.toggle('talk',on);if(out&&!muted)out.gain.setTargetAtTime(on||!entrance.paused?.28:.8,ac.currentTime,.12)}
 async function decode(data){return ctx().decodeAudioData(data)}
 const clips={};
 async function clip(id){const src=VOICES[`${id}-${S.who}`]||VOICES[id];if(!src)return null;
@@ -53,5 +53,14 @@ async function startMic(onstop){if(asking)return;asking=true;let stream;try{stre
  mic.onstop=()=>{clearTimeout(limit);stream.getTracks().forEach(t=>t.stop());const keep=!mic.dropped;mic=null;if(out)out.gain.value=muted?0:.8;if(keep)onstop(new Blob(parts,{type:parts[0]?.type}))};
  if(out)out.gain.value=0;mic.start()}
 function stopMic(drop){if(mic?.state==='recording'){mic.dropped=drop===true;mic.stop()}}
-function setMute(m){muted=m;if(m)hush();if(out)out.gain.value=m?0:.8}
+function setMute(m){muted=m;if(m){hush();entrance.pause()}if(out)out.gain.value=m?0:.8}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();stopMic(true);ac?.suspend()}else ac?.resume()});
+
+/* ---------- entrance dialogue: plays on arrival, or on the first touch if the browser blocks sound ---------- */
+const entrance=new Audio('audio/entrance.mp3');entrance.preload='auto';
+let entering=false;
+function enter(){if(muted||entering)return;entering=true;entrance.play().catch(()=>{entering=false})}
+entrance.onplaying=()=>{if(out&&!muted)out.gain.value=.25};
+entrance.onended=()=>{if(out&&!muted&&!mic)out.gain.value=.8};
+for(const e of ['click','touchend','keydown'])addEventListener(e,enter,true);
+enter();

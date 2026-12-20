@@ -13,6 +13,7 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 
 ## How it works
 
+1. **Entrance:** the "Randira Randi" dialogue plays on arrival. If the browser blocks sound until a touch, it plays on the first tap.
 1. **Language:** Telugu or English is asked first.
 2. **Instructions:** a funny "only for fun, no personal grudges" notice that has to be accepted.
 3. **Mantrik:** choose the male (మాంత్రికుడు) or female (మాంత్రికురాలు) one.
@@ -43,7 +44,7 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 - Two animated mantriks (horned male, wild-haired female) with glowing eyes, claws and fangs. Their mouths move while they speak.
 - A cursed cloth doll with a stitched mouth, pins, claws and a skull charm. The photo sits inside its stitched hood.
 - Spoken mantras: a deeper voice for the male mantrik and a higher one for the female. Other sounds get quieter while they speak.
-- Sounds: wind, low drone, howls, crow caws, owl, thunder, creaking door, heartbeat, cackle, bell, drums, boing and farts. All are generated in the browser, so there are no sound files.
+- Sounds: wind, low drone, howls, crow caws, owl, thunder, creaking door, heartbeat, cackle, bell, drums, boing and farts. All are generated in the browser, except the entrance dialogue (`audio/entrance.mp3`).
 - Sound button to mute everything. Sound pauses when the tab is hidden.
 - Crows and animation are switched off for people whose device asks for reduced motion.
 
@@ -110,6 +111,10 @@ Then open http://localhost:5188.
 Played through in desktop Chrome at phone size: language, photo adjust, sub-categories, ritual, finish, sound output, both mantriks speaking in Telugu and English, and recording with a simulated microphone. Not yet tested on a real iPhone or Android phone.
 
 ## Changes
+
+### 20 December 2026: entrance dialogue
+
+- Added the "Randira Randi" dialogue when someone enters the site.
 
 ### 20 December 2026: voices and scarier characters
 
