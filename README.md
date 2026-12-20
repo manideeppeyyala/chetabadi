@@ -13,7 +13,7 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 
 ## How it works
 
-1. **Entrance:** the "Randira Randi" dialogue plays on arrival. If the browser blocks sound until a touch, it plays on the first tap.
+1. **Entrance:** the "Randira Randi" dialogue plays on arrival. Most browsers block sound until a touch, so there a haunted door fills the screen: touching it plays the dialogue at once and opens the site.
 1. **Language:** Telugu or English is asked first.
 2. **Instructions:** a funny "only for fun, no personal grudges" notice that has to be accepted.
 3. **Mantrik:** choose the male (మాంత్రికుడు) or female (మాంత్రికురాలు) one.
@@ -115,6 +115,7 @@ Played through in desktop Chrome at phone size: language, photo adjust, sub-cate
 ### 20 December 2026: entrance dialogue
 
 - Added the "Randira Randi" dialogue when someone enters the site.
+- Added the haunted door, so the first touch starts the dialogue immediately.
 
 ### 20 December 2026: voices and scarier characters
 

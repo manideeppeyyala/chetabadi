@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="te"><head><meta charset="utf-8">
+<link rel="preload" href="audio/entrance.mp3" as="audio" type="audio/mpeg">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090307"><title>సరదా చేతబడి</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Ramabhadra&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head>
 <body>
+<button id="gate" type="button" hidden>
+ <span class="leaf"></span><span class="leaf right"></span>
+ <span class="gate-eyes" aria-hidden="true"><i></i><i></i></span>
+ <span class="gate-text">తలుపు తట్టు<small>Touch the door</small></span>
+</button>
 <div id="bg"></div>
 <header><button id="back" hidden></button><button id="mute" aria-pressed="false">🔊</button></header>
 <main id="app"></main>

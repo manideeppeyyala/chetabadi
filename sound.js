@@ -59,8 +59,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();sto
 /* ---------- entrance dialogue: plays on arrival, or on the first touch if the browser blocks sound ---------- */
 const entrance=new Audio('audio/entrance.mp3');entrance.preload='auto';
 let entering=false;
-function enter(){if(muted||entering)return;entering=true;entrance.play().catch(()=>{entering=false})}
+const gate=document.querySelector('#gate');
+function enter(){if(muted||entering)return;entering=true;entrance.play().then(openGate,()=>{entering=false;if(!gate.dataset.open)gate.hidden=false})}
+function openGate(){if(gate.dataset.open)return;gate.dataset.open='1';if(gate.hidden)return;gate.classList.add('open');setTimeout(()=>{gate.hidden=true},1300)}
+// The door always opens on a click, even if the dialogue cannot play.
+gate.addEventListener('click',()=>setTimeout(openGate,250));
 entrance.onplaying=()=>{if(out&&!muted)out.gain.value=.25};
 entrance.onended=()=>{if(out&&!muted&&!mic)out.gain.value=.8};
-for(const e of ['click','touchend','keydown'])addEventListener(e,enter,true);
+for(const e of ['pointerdown','touchend','click','keydown'])addEventListener(e,enter,true);
 enter();
