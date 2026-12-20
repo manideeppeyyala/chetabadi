@@ -24,7 +24,7 @@ const FX={
 };
 function ambience(){if(timer)return;ctx();const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();n.buffer=noiseBuf;n.loop=true;f.type='bandpass';f.frequency.value=420;f.Q.value=2.5;g.gain.value=.11;l.frequency.value=.13;lg.gain.value=240;l.connect(lg).connect(f.frequency);n.connect(f).connect(g).connect(out);n.start();l.start();
  for(const h of[49,52]){const o=ac.createOscillator(),q=ac.createGain();o.type='triangle';o.frequency.value=h;q.gain.value=.12;o.connect(q).connect(out);o.start()}
- let bag=[];const tick=()=>{if(!document.hidden&&!muted&&!mic){if(!bag.length)bag=['howl','caw','owl','thunder','creak','caw','heart','cackle','bell','howl'].sort(()=>Math.random()-.5);const k=bag.pop();if(k==='caw')flock(3);if(k==='thunder')lightning();FX[k]()}timer=setTimeout(tick,3200+Math.random()*3800)};timer=setTimeout(tick,4500)}
+ let bag=[];const tick=()=>{if(!document.hidden&&!muted){if(!bag.length)bag=['howl','caw','owl','thunder','creak','caw','heart','cackle','bell','howl'].sort(()=>Math.random()-.5);const k=bag.pop();if(k==='caw')flock(3);if(k==='thunder')lightning();FX[k]()}timer=setTimeout(tick,3200+Math.random()*3800)};timer=setTimeout(tick,4500)}
 
 /* ---------- voices: recording first, else the device's own speaking voice ---------- */
 const synth=window.speechSynthesis;synth?.getVoices();
@@ -44,17 +44,10 @@ function utter(text){return new Promise(done=>{const v=deviceVoice(S.lang);if(!v
  const f=S.who==='f';u.pitch=f?(FEMALE.test(v.name)?.85:1.25):(MALE.test(v.name)&&!FEMALE.test(v.name)?.6:.2);u.rate=f?.85:.75;
  const stop=setTimeout(done,12000);u.onend=u.onerror=()=>{clearTimeout(stop);done()};window._u=u;synth.speak(u)})}
 // Lines wait for each other, so quick taps never cut a mantra off.
-function speak(id,text,rec){const my=turn;return chain=chain.then(async()=>{if(my!==turn||muted)return;const b=rec||await clip(id);if(my!==turn||muted)return;talking(true);await(b?play(b):utter(text));if(my===turn)talking(false)})}
+function speak(id,text){const my=turn;return chain=chain.then(async()=>{if(my!==turn||muted)return;const b=await clip(id);if(my!==turn||muted)return;talking(true);await(b?play(b):text&&utter(text));if(my===turn)talking(false)})}
 
-/* ---------- microphone: the recording stays in memory on this device ---------- */
-let mic,asking=false;
-async function startMic(onstop){if(asking)return;asking=true;let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}finally{asking=false}const parts=[];mic=new MediaRecorder(stream);
- mic.ondataavailable=e=>parts.push(e.data);const limit=setTimeout(stopMic,20000);
- mic.onstop=()=>{clearTimeout(limit);stream.getTracks().forEach(t=>t.stop());const keep=!mic.dropped;mic=null;if(out)out.gain.value=muted?0:.8;if(keep)onstop(new Blob(parts,{type:parts[0]?.type}))};
- if(out)out.gain.value=0;mic.start()}
-function stopMic(drop){if(mic?.state==='recording'){mic.dropped=drop===true;mic.stop()}}
 function setMute(m){muted=m;if(m){hush();entrance.pause()}if(out)out.gain.value=m?0:.8}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();stopMic(true);ac?.suspend()}else ac?.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();ac?.suspend()}else ac?.resume()});
 
 /* ---------- entrance dialogue: plays on arrival, or on the first touch if the browser blocks sound ---------- */
 const entrance=new Audio('audio/entrance.mp3');entrance.preload='auto';
@@ -65,6 +58,6 @@ function openGate(){if(gate.dataset.open)return;gate.dataset.open='1';if(gate.hi
 // The door always opens on a click, even if the dialogue cannot play.
 gate.addEventListener('click',()=>setTimeout(openGate,250));
 entrance.onplaying=()=>{if(out&&!muted)out.gain.value=.25};
-entrance.onended=()=>{if(out&&!muted&&!mic)out.gain.value=.8};
+entrance.onended=()=>{if(out&&!muted)out.gain.value=.8};
 for(const e of ['pointerdown','touchend','click','keydown'])addEventListener(e,enter,true);
 enter();

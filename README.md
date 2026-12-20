@@ -16,12 +16,11 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 1. **Entrance:** the "Randira Randi" dialogue plays on arrival. Most browsers block sound until a touch, so there a haunted door fills the screen: touching it plays the dialogue at once and opens the site.
 1. **Language:** Telugu or English is asked first.
 2. **Instructions:** a funny "only for fun, no personal grudges" notice that has to be accepted.
-3. **Mantrik:** choose the male (మాంత్రికుడు) or female (మాంత్రికురాలు) one.
+3. **Mantrik:** choose the male (మాంత్రికుడు) or female (మాంత్రికురాలు) one. Each can play its own dialogue clip when chosen (`select-m`, `select-f`); until a clip is added, the mantrik cackles.
 4. **Photo:** pick a photo, then drag, resize or turn it to fit the doll's face. Two-finger pinch also resizes. A name is optional.
 5. **Mantra type:** good (మంచి), normal (మామూలు) or boothu (బూతు).
 6. **Category:** biryani, farts, phone, wedding, office, sleep, or write your own.
 7. **Sub-category:** for normal and boothu mantras, each category asks what the mantra is for (table below). Good mantras skip this step.
-8. **Voice:** let the mantrik speak, record your own voice (up to 20 seconds), or add an audio file. You can listen, record again, or ask for a different mantra.
 9. **Ritual:** drop lemon, chilli, clove or feather on the doll. Each of the first three drops reveals and speaks a line. **స్వాహా!** unlocks when the mantra has been spoken.
 10. **Finish:** the official antidote is to buy the friend a biryani.
 
@@ -56,17 +55,16 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 
 ## Privacy
 
-The photo is processed inside the browser and is never uploaded or saved. Voice recordings are handled the same way. Closing or refreshing the page removes both. For the default voice, voices installed on the device are preferred; if a browser offers only an online voice, the mantra text, including the name, goes to that browser's speech service. The site has no accounts, database or analytics. Fonts are loaded from Google Fonts.
+The photo is processed inside the browser and is never uploaded or saved. Closing or refreshing the page removes it. For the default voice, voices installed on the device are preferred; if a browser offers only an online voice, the mantra text, including the name, goes to that browser's speech service. The site has no accounts, database or analytics. Fonts are loaded from Google Fonts.
 
 ## Voices
 
 For each line the site uses the first of these it finds:
 
-1. The visitor's own recording or audio file (for the mantra line only).
-2. A recording listed in `VOICES`.
-3. The phone or computer's own default speaking voice.
+1. A recording listed in `VOICES`.
+2. The phone or computer's own default speaking voice.
 
-The default voice depends on the device. Many devices have only one Telugu voice, so the male and female mantriks share it at different pitches. If a device has no Telugu voice, the site says so and suggests recording.
+The default voice depends on the device. Many devices have only one Telugu voice, so the male and female mantriks share it at different pitches. If a device has no Telugu voice, lines without a recording stay silent and only the sound effects play. Visitors cannot add their own voice.
 
 ### Adding permanent recordings
 
@@ -108,9 +106,14 @@ Then open http://localhost:5188.
 
 ## Testing status
 
-Played through in desktop Chrome at phone size: language, photo adjust, sub-categories, ritual, finish, sound output, both mantriks speaking in Telugu and English, and recording with a simulated microphone. Not yet tested on a real iPhone or Android phone.
+Played through in desktop Chrome at phone size: language, photo adjust, sub-categories, ritual, finish, sound output, and both mantriks speaking in Telugu and English. Not yet tested on a real iPhone or Android phone.
 
 ## Changes
+
+### 20 December 2026: mantrik dialogue
+
+- Choosing a mantrik can now play a dialogue clip. The clips are still to be added.
+- Removed the step where visitors could record or add their own voice.
 
 ### 20 December 2026: entrance dialogue
 

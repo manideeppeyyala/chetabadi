@@ -54,10 +54,7 @@ html{overflow-x:clip}
 .jaw{transform-origin:200px 152px}.talk .jaw{animation:jaw .17s ease-in-out infinite alternate}@keyframes jaw{from{transform:scaleY(.5)}to{transform:scaleY(1.2)}}
 .talk .arm{animation-duration:.7s}.boom .mantrik{animation:loom 1.4s ease-out}@keyframes loom{35%{transform:translateX(-50%) scale(1.45)}100%{transform:translateX(-50%) scale(1)}}
 .doll{filter:drop-shadow(0 0 14px #d6301870)}.who .mantrik{height:min(30dvh,250px)}
-.spell{text-align:center;background:#12060ae8;border-radius:8px;padding:12px}
-.live{background:var(--kumkum);border-color:var(--haldi);animation:ember .6s infinite alternate}
 .row .btn{min-width:0}
-.text{background:none;border:0;color:var(--haldi);font:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}
 .scene .doll{height:45%}
 #gate{position:fixed;inset:0;z-index:5;border:0;padding:0;background:none;color:var(--haldi);cursor:pointer;overflow:hidden;touch-action:manipulation}
 .leaf{position:absolute;top:0;left:0;width:50.2%;height:100%;border-right:3px solid #050102;background:radial-gradient(circle at 88% 52%,#c98a1c 0 13px,#3a2208 14px 19px,transparent 20px),repeating-linear-gradient(90deg,#24100d 0 56px,#0b0304 57px 61px,#1c0b0a 62px 108px,#0b0304 109px 113px);box-shadow:inset 0 0 120px #000}

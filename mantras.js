@@ -86,5 +86,7 @@ window.CHANTS = [
 // Your recordings. Put files in the audio folder and list them by id (ids are in VOICE-SCRIPT.md).
 // Same clip for both mantriks:   'swaha': 'audio/swaha.m4a'
 // Separate male / female clips:  'swaha-m': 'audio/swaha-m.m4a', 'swaha-f': 'audio/swaha-f.m4a'
-// Anything not listed is spoken by the phone's own default voice.
+// Played when a mantrik is chosen: 'select-m': 'audio/select-m.mp3', 'select-f': 'audio/select-f.mp3'
+// (these two are never spoken by the default voice; the mantrik cackles until a clip is listed)
+// Anything else not listed is spoken by the phone's own default voice.
 window.VOICES = {};
