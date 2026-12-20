@@ -83,10 +83,37 @@ window.CHANTS = [
   {id:'chant-3',te:'జింగిడి జింగిడి పకోడీ, ఛూ మంతర్ బజ్జీ!',en:'Jingidi jingidi pakodi, choo mantar bajji!'}
 ];
 
+// What the mantrik orders during the ritual, in this order. normal = also used for good mantras.
+window.STEPS = [
+  {id:'lemon',icon:'🍋',
+   normal:{te:'నిమ్మకాయ తీసుకొని మంటల్లో వెయ్యి!',en:'Take the lemon and throw it in the fire!'},
+   spicy:{te:'నిమ్మకాయలు తీసుకొని మంటల్లో దెంగు!',en:'Take the lemons and chuck them in the bloody fire!'}},
+  {id:'chilli',icon:'🌶️',
+   normal:{te:'ఇప్పుడు మిరపకాయలు మంటల్లో వెయ్యి!',en:'Now throw the chillies in the fire!'},
+   spicy:{te:'మిరపకాయలు కూడా మంటల్లో దెంగు, పొగ రావాలి!',en:'Chuck the damn chillies in too, I want smoke!'}},
+  {id:'clove',icon:'🟤',
+   normal:{te:'బిర్యానీలో మిగిలిన లవంగాలు మంటల్లో వెయ్యి!',en:'Throw in the cloves left over from the biryani!'},
+   spicy:{te:'ఒరేయ్ సన్నాసి, లవంగాలు కూడా మంటల్లో దెంగు!',en:'Oi, you clown, chuck the bloody cloves in too!'}},
+  {id:'feather',icon:'🪶',
+   normal:{te:'చివరిగా కాకి ఈక మంటల్లో వెయ్యి!',en:'Last one, throw the crow feather in the fire!'},
+   spicy:{te:'కాకి ఈక పీకి మంటల్లో దెంగు!',en:'Pluck that crow feather and chuck it in the damn fire!'}}
+];
+
 // Your recordings. Put files in the audio folder and list them by id (ids are in VOICE-SCRIPT.md).
 // Same clip for both mantriks:   'swaha': 'audio/swaha.m4a'
 // Separate male / female clips:  'swaha-m': 'audio/swaha-m.m4a', 'swaha-f': 'audio/swaha-f.m4a'
 // Played when a mantrik is chosen: 'select-m': 'audio/select-m.mp3', 'select-f': 'audio/select-f.mp3'
-// (these two are never spoken by the default voice; the mantrik cackles until a clip is listed)
+// (these two are never spoken by the default voice)
 // Anything else not listed is spoken by the phone's own default voice.
-window.VOICES = {};
+window.VOICES = {
+  'select-m': 'audio/select-m.mp3',     // Pasupathi! Pasupathi! Pasupathi!
+  'select-f': 'audio/select-f.mp3',     // Amma Bommali!
+  'laka': 'audio/laka.mp3',             // after the first item burns
+  'laka-short': 'audio/laka-short.mp3'  // after the other items burn
+};
+
+// Played now and then in the background.
+window.SCARES = {
+  girl: ['audio/girl-1.mp3','audio/girl-2.mp3','audio/girl-3.mp3','audio/girl-4.mp3'],
+  kanchana: ['audio/kanchana.mp3']
+};

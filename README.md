@@ -16,12 +16,12 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 1. **Entrance:** the "Randira Randi" dialogue plays on arrival. Most browsers block sound until a touch, so there a haunted door fills the screen: touching it plays the dialogue at once and opens the site.
 1. **Language:** Telugu or English is asked first.
 2. **Instructions:** a funny "only for fun, no personal grudges" notice that has to be accepted.
-3. **Mantrik:** choose the male (మాంత్రికుడు) or female (మాంత్రికురాలు) one. Each can play its own dialogue clip when chosen (`select-m`, `select-f`); until a clip is added, the mantrik cackles.
+3. **Mantrik:** choose the male (మాంత్రికుడు) or female (మాంత్రికురాలు) one. The chosen one rises on the full screen with lightning and crows to a film dialogue: "Pasupathi! Pasupathi!" for the male, "Amma Bommali" for the female. A tap skips it.
 4. **Photo:** pick a photo, then drag, resize or turn it to fit the doll's face. Two-finger pinch also resizes. A name is optional.
 5. **Mantra type:** good (మంచి), normal (మామూలు) or boothu (బూతు).
 6. **Category:** biryani, farts, phone, wedding, office, sleep, or write your own.
 7. **Sub-category:** for normal and boothu mantras, each category asks what the mantra is for (table below). Good mantras skip this step.
-9. **Ritual:** drop lemon, chilli, clove or feather on the doll. Each of the first three drops reveals and speaks a line. **స్వాహా!** unlocks when the mantra has been spoken.
+9. **Ritual:** the mantrik chants, then gives four orders one at a time: lemon, chilli, clove, feather. Only the ordered item glows and can be tapped. It flies into the fire, the fire flares and "Laka laka laka" plays. After the fourth, the mantra is spoken and **స్వాహా!** unlocks. Boothu mode uses ruder orders.
 10. **Finish:** the official antidote is to buy the friend a biryani.
 
 ### Sub-categories
@@ -43,13 +43,14 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 - Two animated mantriks (horned male, wild-haired female) with glowing eyes, claws and fangs. Their mouths move while they speak.
 - A cursed cloth doll with a stitched mouth, pins, claws and a skull charm. The photo sits inside its stitched hood.
 - Spoken mantras: a deeper voice for the male mantrik and a higher one for the female. Other sounds get quieter while they speak.
-- Sounds: wind, low drone, howls, crow caws, owl, thunder, creaking door, heartbeat, cackle, bell, drums, boing and farts. All are generated in the browser, except the entrance dialogue (`audio/entrance.mp3`).
+- Background clips now and then: a girl screaming (four different ones, never over a voice) and the Kanchana music, which can also play softly under the ritual.
+- Sounds: wind, low drone, howls, crow caws, owl, thunder, creaking door, heartbeat, cackle, bell, drums, boing and farts. All are generated in the browser, except the clips in `audio/`.
 - Sound button to mute everything. Sound pauses when the tab is hidden.
 - Crows and animation are switched off for people whose device asks for reduced motion.
 
 ## Content rules
 
-- Boothu mantras stay at the వెధవ / సన్నాసి / గాడిద level. No sexual abuse, family insults, caste or religious insults.
+- Boothu mantras stay at the వెధవ / సన్నాసి / గాడిద level. The boothu ritual orders also use దెంగు as slang for "throw", always about the item, never about the person. No sexual insults, family insults, caste or religious insults.
 - The joke is on silly bad luck. No mantra wishes death, illness or injury, and none targets a person's spouse or family.
 - The photo itself is never distorted or drawn on. It only sits on the doll's face.
 
@@ -74,12 +75,25 @@ The default voice depends on the device. Many devices have only one Telugu voice
 
 ```js
 window.VOICES = {
+  // keep the lines already there, then add yours:
   'chant-1': 'audio/chant-1.m4a',                  // same clip for both mantriks
   'swaha-m': 'audio/swaha-m.m4a',                  // male only
   'swaha-f': 'audio/swaha-f.m4a',                  // female only
   'wedding-stop-s1': 'audio/wedding-stop-s1.m4a'   // one mantra
 };
 ```
+
+### Clips in use
+
+| File | When it plays |
+|---|---|
+| `entrance.mp3` | Entering the site |
+| `select-m.mp3` | Choosing the male mantrik |
+| `select-f.mp3` | Choosing the female mantrik |
+| `laka.mp3`, `laka-short.mp3` | After an item burns (full one for the lemon) |
+| `girl-1.mp3` to `girl-4.mp3`, `kanchana.mp3` | Now and then in the background |
+
+These are short film clips supplied by the site owner. The rights belong to their makers.
 
 ## Files
 
@@ -110,9 +124,15 @@ Played through in desktop Chrome at phone size: language, photo adjust, sub-cate
 
 ## Changes
 
+### 20 December 2026: film sounds and guided ritual
+
+- Choosing a mantrik plays "Pasupathi" or "Amma Bommali" with a full-screen rise.
+- The ritual is now guided: the mantrik orders each item into the fire, followed by "Laka laka".
+- Added girl screams and Kanchana music in the background from time to time.
+
 ### 20 December 2026: mantrik dialogue
 
-- Choosing a mantrik can now play a dialogue clip. The clips are still to be added.
+- Prepared the mantrik buttons for dialogue clips.
 - Removed the step where visitors could record or add their own voice.
 
 ### 20 December 2026: entrance dialogue

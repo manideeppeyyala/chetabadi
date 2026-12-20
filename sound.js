@@ -22,9 +22,9 @@ const FX={
  boing(){ctx();osc('triangle',[[0,180],[.12,620],[.3,300]],[[0,0],[.02,.5],[.3,0]],bus(.5))},
  fart(at=0){ctx();const b=bus(.5);for(let i=0;i<10;i++)osc('sawtooth',[[0,95-i*4+Math.random()*25],[.07,55]],[[0,0],[.01,.5],[.075,0]],b,at+i*.06)}
 };
-function ambience(){if(timer)return;ctx();const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();n.buffer=noiseBuf;n.loop=true;f.type='bandpass';f.frequency.value=420;f.Q.value=2.5;g.gain.value=.11;l.frequency.value=.13;lg.gain.value=240;l.connect(lg).connect(f.frequency);n.connect(f).connect(g).connect(out);n.start();l.start();
+function ambience(){if(timer)return;ctx();loadClips();const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();n.buffer=noiseBuf;n.loop=true;f.type='bandpass';f.frequency.value=420;f.Q.value=2.5;g.gain.value=.11;l.frequency.value=.13;lg.gain.value=240;l.connect(lg).connect(f.frequency);n.connect(f).connect(g).connect(out);n.start();l.start();
  for(const h of[49,52]){const o=ac.createOscillator(),q=ac.createGain();o.type='triangle';o.frequency.value=h;q.gain.value=.12;o.connect(q).connect(out);o.start()}
- let bag=[];const tick=()=>{if(!document.hidden&&!muted){if(!bag.length)bag=['howl','caw','owl','thunder','creak','caw','heart','cackle','bell','howl'].sort(()=>Math.random()-.5);const k=bag.pop();if(k==='caw')flock(3);if(k==='thunder')lightning();FX[k]()}timer=setTimeout(tick,3200+Math.random()*3800)};timer=setTimeout(tick,4500)}
+ let bag=[];const tick=()=>{if(speaking&&!scare&&S.step==='ritual'&&performance.now()-lastMusic>45000){lastMusic=performance.now();frighten('kanchana')}else if(!document.hidden&&!muted&&!speaking&&!scare){if(!bag.length)bag=['howl','caw','girl','owl','thunder','kanchana','creak','caw','girl','heart','bell','howl'].sort(()=>Math.random()-.5);const k=bag.pop();if(k==='caw')flock(3);if(k==='thunder')lightning();SCARES[k]?frighten(k):FX[k]()}timer=setTimeout(tick,3200+Math.random()*3800)};timer=setTimeout(tick,4500)}
 
 /* ---------- voices: recording first, else the device's own speaking voice ---------- */
 const synth=window.speechSynthesis;synth?.getVoices();
@@ -34,11 +34,16 @@ function deviceVoice(lang){const all=(synth?.getVoices()||[]).filter(v=>v.lang.r
  const fem=v=>FEMALE.test(v.name),male=v=>!fem(v)&&MALE.test(v.name);return use.find(S.who==='f'?fem:male)||use[0]}
 let turn=0,chain=Promise.resolve(),current=null;
 function hush(){turn++;chain=Promise.resolve();synth?.cancel();try{current?.stop()}catch{}current=null;talking(false)}
-function talking(on){document.querySelector('.scene')?.classList.toggle('talk',on);if(out&&!muted)out.gain.setTargetAtTime(on||!entrance.paused?.28:.8,ac.currentTime,.12)}
+function talking(on){speaking=on;document.querySelector('.scene')?.classList.toggle('talk',on);if(out&&!muted)out.gain.setTargetAtTime(on||!entrance.paused?.28:.8,ac.currentTime,.12)}
 async function decode(data){return ctx().decodeAudioData(data)}
 const clips={};
-async function clip(id){const src=VOICES[`${id}-${S.who}`]||VOICES[id];if(!src)return null;
- try{return clips[src]??=await decode(await (await fetch(src)).arrayBuffer())}catch{return null}}
+async function buffer(src){try{return clips[src]??=await decode(await (await fetch(src)).arrayBuffer())}catch{return null}}
+async function clip(id){const src=VOICES[`${id}-${S.who}`]||VOICES[id];return src?buffer(src):null}
+// Short background clips: ducked with the other effects, and never started over a voice.
+let scare=null,speaking=false,girlTurn=0,lastMusic=-1e6;
+async function frighten(kind){const list=SCARES[kind],b=await buffer(list[kind==='girl'?girlTurn++%list.length:0]);if(!b||muted||scare||document.hidden||(speaking&&kind==='girl'))return;
+ const n=ac.createBufferSource(),g=bus(kind==='girl'?.75:.6,kind==='girl');n.buffer=b;n.connect(g);scare=n;n.onended=()=>{scare=null};n.start()}
+function loadClips(){for(const src of [...Object.values(VOICES),...Object.values(SCARES).flat()])buffer(src)}
 function play(buf){return new Promise(done=>{const c=ctx(),n=c.createBufferSource(),g=c.createGain(),e=c.createGain();n.buffer=buf;g.gain.value=1.1;e.gain.value=.7;n.connect(g).connect(c.destination);n.connect(e).connect(wet);n.onended=done;current=n;n.start()})}
 function utter(text){return new Promise(done=>{const v=deviceVoice(S.lang);if(!v)return done();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;
  const f=S.who==='f';u.pitch=f?(FEMALE.test(v.name)?.85:1.25):(MALE.test(v.name)&&!FEMALE.test(v.name)?.6:.2);u.rate=f?.85:.75;
