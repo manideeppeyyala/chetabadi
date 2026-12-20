@@ -48,6 +48,12 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 - Sound button to mute everything. Sound pauses when the tab is hidden.
 - Crows and animation are switched off for people whose device asks for reduced motion.
 
+## The talking mantrik
+
+The mantrik guides the visitor through every screen in the owner's voice: welcome, language, rules, choosing a mantrik, the photo, the kind of mantra, the final swaha and the ending. `TALK` in `mantras.js` holds the words and `FLOW` sets which lines play on which screen. A visitor can tap ahead at any time.
+
+While a line plays, its words light up and the thing being talked about glows or moves. English visitors hear the same Telugu voice with English text.
+
 ## Gifts
 
 The gift section is hidden for now. When `GIFT` in `app.js` holds a Topmate link, the last screen shows a button where visitors can leave a voluntary tip, from ₹16. It is not a charity donation and nothing is sold. Payment details are entered on Topmate, never on this site.
@@ -64,7 +70,7 @@ The photo is processed inside the browser and is never uploaded or saved. Closin
 
 ## Voices
 
-The ritual uses the site owner's own voice, tuned two ways: deep and giant for the male mantrik, high and ghostly for the female. Recorded so far: all the ritual orders, the three opening chants, the doll line, the final swaha and one wedding mantra. Other mantras still use the device's default voice.
+The ritual uses the site owner's own voice, tuned two ways: deep and giant for the male mantrik, high and ghostly for the female. Recorded so far: the guide on every screen, all the ritual orders, six chants, the doll line, the final swaha, two wedding mantras and one fart mantra. Other mantras still use the device's default voice.
 
 The scene follows the recording. `cues.js` holds the time of each spoken phrase, laugh and effect, so:
 
@@ -140,6 +146,12 @@ Then open http://localhost:5188.
 Played through in desktop Chrome at phone size: language, photo adjust, sub-categories, ritual, finish, sound output, and both mantriks speaking in Telugu and English. Not yet tested on a real iPhone or Android phone.
 
 ## Changes
+
+### 20 December 2026: the talking mantrik
+
+- The mantrik now speaks on every screen, from the welcome to the goodbye.
+- Added three chants, two recorded mantras and new lemon, clove and feather orders.
+- Replaced the final screen with a full scene and the guru story.
 
 ### 20 December 2026: gifts
 

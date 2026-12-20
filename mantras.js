@@ -77,25 +77,69 @@ window.CATEGORIES = [
 const number=(list,key)=>list.map(([te,en],i)=>({id:`${key}${i+1}`,te,en}));
 for(const c of CATEGORIES){c.good=number(c.good,c.id+'-g');for(const s of c.subs){s.normal=number(s.normal,`${c.id}-${s.id}-n`);s.spicy=number(s.spicy,`${c.id}-${s.id}-s`)}}
 
+// Mantras recorded by the owner come first in their boothu list. They already have a voice.
+const recorded=(cat,sub,m)=>CATEGORIES.find(c=>c.id===cat).subs.find(s=>s.id===sub).spicy.unshift(m);
+recorded('gas','public',{id:'gas-voice',te:'వాళ్ళ కాలేజ్‌లోగానీ, ఆఫీస్‌లోగానీ, వాడు ఎక్కడ ఉంటే అక్కడ వాడిని పిత్తేసేవాడు అని పిలవాలి! వాడి పిత్తుకు బ్రాండ్ కావాలి, ప్రపంచంలో పిత్తులతో ఫేమస్ అయిన ఫస్ట్ పర్సన్‌గా అవార్డ్ రావాలి!',en:'At college or at the office, wherever he goes, let them call him the Farter! Let his farts become a brand, and let him win the award for the first person in the world famous for them!'});
+recorded('wedding','stop',{id:'wedding-voice',te:'వాడు ఆఫీస్‌లో ప్యూన్‌ని ఇన్విటేషన్ ఇచ్చి పిలిస్తే, ఆ ప్యూన్‌తోనే పెళ్ళికూతురు లేచిపోవాలి! లేకపోతే పంతులుతో, లేకపోతే క్యాటరింగ్ అబ్బాయితో! ఎవరితో లేచిపోకపోతే, పీటల మీదే కళ్ళు తిరిగి కింద పడిపోవాలి!',en:'If he invites the office peon, let the bride run off with the peon! If not, with the priest, or with the catering boy! If with nobody, let her faint right there on the wedding seat!'});
+
 window.CHANTS = [
   {id:'chant-1',te:'ఓం భూం బుష్ బుడ్డింగ్ బ్లాంక్ బుద్ధిష్కా!',en:'Om boom bush budding blank buddhishka!'},
   {id:'chant-2',te:'హ్రీం క్రీం ఐస్‌క్రీం, డబుల్ చాక్లెట్ క్రీం!',en:'Hreem kreem ice-cream, double chocolate cream!'},
-  {id:'chant-3',te:'జింగిడి జింగిడి పకోడీ, ఛూ మంతర్ బజ్జీ!',en:'Jingidi jingidi pakodi, choo mantar bajji!'}
+  {id:'chant-3',te:'జింగిడి జింగిడి పకోడీ, ఛూ మంతర్ బజ్జీ!',en:'Jingidi jingidi pakodi, choo mantar bajji!'},
+  {id:'chant-4',te:'హైదరాబాదు మధ్యలో ఉంటుంది ఎర్రగడ్డ! వీడి గు*లో ఉంటుంది సెగ్గడ్డ!',en:'In the middle of Hyderabad sits Erragadda! On his backside sits a boil!'},
+  {id:'chant-5',te:'నల్లగా ఉంటే కరివేపాకు, కత్తితో కోస్తే కొత్తిమీరాకు! వీరి వీరి గుమ్మడి పండు, వీరి పేరేమిటి? ఎక్కడి దొంగలు అక్కడే గప్‌చుప్!',en:'If it is dark, curry leaf! If you chop it, coriander! Pumpkin, pumpkin, what is their name? Thieves, freeze where you are!'},
+  {id:'chant-6',te:'దింబరు బుంబరు డుం బుం బుం! బురక్ బురక్ బిస్కెట్! హేయ్య ద హేయ్య ద!',en:'Dimbaru bumbaru dum bum bum! Burak burak biscuit! Heyya da heyya da!'}
 ];
 
 // What the mantrik orders during the ritual, in this order. normal = also used for good mantras.
+// What the mantrik says on each screen, in the owner's own words.
+window.TALK = {
+  'intro-1':{te:'వచ్చావా రా డింభకా! ఈ రోజు నీ చూపు ఎవరి మీద పడింది, నాయనా?',en:'So you have come, my child! Who has your eye fallen on today?'},
+  'intro-2':{te:'పాపం, ఇంక వాడి జీవితం బూడిదలో పోసిన పన్నీరైపోయిద్ది!',en:'Poor fellow. His life is now rose water poured into ash!'},
+  'lang-1':{te:'సరేలే! నీ సుకుమారమైన, సుతిమెత్తనైన చేతులతో ఏ భాష ఎంచుకుంటావో ఎంచుకో.',en:'All right! Pick a language with those soft, delicate hands.'},
+  'lang-2':{te:'నీకు తెలియని విషయం ఏంటంటే, నువ్వు ఏ భాష ఎంచుకున్నా నేను మాట్లాడేది తెలుగే రా!',en:'What you do not know is this: whichever one you pick, I only speak Telugu!'},
+  'rules-1':{te:'ఇప్పుడు కుదురుగా కాసేపు కూర్చో, నీకు కనిపించేదంతా చదువుకో.',en:'Now sit still for a while and read everything you see.'},
+  'rules-2':{te:'ఇది కూడా చదవటం రాదంటే, ఆ గూగుల్ తల్లినో ఇంకేదన్నానో అడిగి తగలడు!',en:'If you cannot even read this, go and bother Mother Google!'},
+  'rules-3':{te:'ఇది కేవలం హాస్యం కోసం జరిగేటువంటి యజ్ఞం.',en:'This is a yagnam held only for laughs.'},
+  'rules-4':{te:'దీనికి నువ్వు, కింద ఉండే బటన్ నొక్కేసి నీ ఒట్టు నాకు తెలియజేశావంటే, తర్వాత ప్రొసీడింగ్స్‌లోకి ఎంటరవుదాం!',en:'Press the button below, give me your promise, and we will enter the proceedings!'},
+  'who-1':{te:'ఇప్పుడు నువ్వు నన్ను ఎంచుకుంటావా, మాంత్రికుణ్ణి? లేదా కింద ఉండే పిచ్చిముండని ఎంచుకుంటావా? నీ ఇష్టం!',en:'Now, will you choose me, the mantrik? Or that mad witch below? Up to you!'},
+  'who-2':{te:'నీకు తెలియని విషయం ఏంటంటే, ఆ పిచ్చిముండ దగ్గర కూడా మాట్లాడేది నేనే!',en:'What you do not know is this: I do the talking for that mad witch too!'},
+  'photo-1':{te:'సరే! ఇప్పుడు ఆ పిచ్చి పకోడా ఎవరో ఎంచుకో. వాడి జీవితం బుగ్గిపాలే పోతుంది!',en:'Right! Now choose who that mad pakoda is. His life is going up in ashes!'},
+  'photo-2':{te:'అతని నాణ్యమైనటువంటి ముఖాన్ని ఇక్కడ పొందుపరచు.',en:'Kindly place his high-quality face right here.'},
+  'adjust-1':{te:'బొమ్మకి సరిగ్గా పెట్టాక, కింద ఉండే బటన్ నొక్కు. అక్కడ కనిపిస్తుంది కదా, బొమ్మ రెడీ!',en:'Once it sits right on the doll, press the button below. See it there? Doll is ready!'},
+  'mood-1':{te:'ఇప్పుడు నీకు మంచి మంత్రాలు కావాలా? మామూలు మంత్రాలు కావాలా? బూతు మంత్రాలు కావాలా? నువ్వే ఎంచుకోరా!',en:'Do you want good mantras? Normal mantras? Boothu mantras? You choose!'},
+  'mood-2':{te:'ముందే డిస్‌క్లెయిమర్ ఇస్తున్నా డింభకా! బూతులు ఎంచుకున్నావంటే నీ చెవులకు చిల్లులు పడతాయి, గుర్తుపెట్టుకో!',en:'I am giving the disclaimer now! Pick the boothu ones and your ears will get holes. Remember that!'},
+  'call':{te:'లాస్ట్‌లో నేను అన్నాక నువ్వు కూడా స్వాహా అను నాయనా, ఓకేనా?',en:'At the end, after I say it, you say swaha too, my child. Okay?'},
+  'done-1':{te:'సరే నాయనా, చేతబడి అయిపోయింది! రెండు గబ్బిలాల్ని, ఒక గుడ్లగూబని వాళ్ళింటికైతే పంపించాను.',en:'Well, my child, the chetabadi is done! I have sent two bats and an owl to their house.'},
+  'done-2':{te:'ఇక మీదట వాడు బాగుపడిపోతాడు, నువ్వు నాశనమైపోతావ్! సారీ సారీ డింభకా, స్పెల్లింగ్ మిస్టేక్! నువ్వు చేసిన పూజలన్నీ వాడి మీదే ఫలిస్తాయి.',en:'From now on he will prosper and you will be ruined! Sorry, sorry, spelling mistake! All your poojas will land on him.'},
+  'leave-1':{te:'ఇంకో విషయం, జాగ్రత్తగా గుర్తుపెట్టుకో. స్వాహా అని చెప్పిన తర్వాత వెనక్కి చూడకుండా, నువ్వు లాప్‌టాప్‌లో, ఫోన్‌లో, దేంట్లో చూస్తుంటే అది అక్కడే పెట్టెయ్!',en:'One more thing, remember it well. After saying swaha, do not look back. Leave your laptop, your phone, whatever you are watching this on, right there!'},
+  'leave-2':{te:'ఒక గంట తర్వాత వచ్చి చూడు. అప్పటివరకు ఆ వస్తువులు అక్కడే ఉంటే, అవి నీవి!',en:'Come back after an hour. If your things are still there, they are yours!'},
+  'run':{te:'మంత్రాలన్నీ అయిపోయాక లేచేసి, వెనక్కి తిరిగేసి, అట్నుంచి అటే పరిగెత్తాలి! నువ్వు లుంగీ కట్టుకుంటే లుంగీ ఎత్తుకొని, ప్యాంట్ కట్టుకుంటే పైకి లాక్కొని పరిగెత్తాలి!',en:'When the mantras are over, get up, turn round and run! In a lungi, hold it up and run. In pants, pull them up and run!'},
+  'guru-1':{te:'మా గురువు ఎందుకు లేడో చెప్తాను, ఆగు! ఒకరోజు ఇలాగే నాకు మంత్రాలు నేర్పిస్తా ఉంటే',en:'Wait, I will tell you why my guru is no more! One day, he was teaching me mantras like this'},
+  'guru-2':{te:'ఆయన చెప్పిన మంత్రాల్లో కొన్ని తప్పుగా చదివినా, ఆ మంత్రం వికటించి, ఆయన మీదే పడింది. ఆయన పుటుక్కున టపుక్కని పోయాడు!',en:'and I read a few of them wrong. The mantra backfired on him, and pop, he was gone!'},
+  'gift-1':{te:'వెళ్ళే ముందు నాయనా, మాంత్రికుల ఆర్గనైజేషన్‌కి నువ్వు ఏమైనా ఇవ్వాలనుకుంటే, కింద కనిపిస్తున్న లింక్ క్లిక్ చెయ్!',en:'Before you go, if you would like to give something to the Mantrik Organisation, click the link below!'},
+  'gift-2':{te:'ఇది పూర్తిగా మీ ఇష్టప్రకారం మాత్రమే జరుగుతుంది. ఇందులో ఎటువంటి ఫోర్సింగ్ లేదు!',en:'This is entirely your choice. Nobody is forcing you!'},
+  'bye':{te:'హోప్ యూ గాట్ ఎంటర్టైన్డ్ అనుకుంటున్నాను. మళ్ళీ ఇంకో మంచి చేతబడితో కలుద్దాం!',en:'I hope you got entertained. See you again with another chetabadi!'}
+};
+
+window.FLOW = {
+  first:['intro-1','intro-2','lang-1','lang-2'],lang:['lang-1','lang-2'],rules:['rules-1','rules-2','rules-3','rules-4'],who:['who-1','who-2'],
+  photo:['photo-1','photo-2'],adjust:['adjust-1'],mood:['mood-1','mood-2'],
+  done:['done-1','done-2','leave-1','leave-2','guru-1','guru-2'],doneSpicy:['done-1','done-2','run','guru-1','guru-2'],gift:['gift-1','gift-2'],end:['bye']
+};
+
 window.STEPS = [
   {id:'lemon',icon:'🍋',
-   normal:{te:'నిమ్మకాయ తీసుకొని మంటల్లో వెయ్యి!',en:'Take the lemon and throw it in the fire!'},
+   normal:{te:'నిమ్మకాయలు తీసుకొని మంటల్లో వెయ్యరా డింభకా!',en:'Take the lemons and throw them in the fire, my child!'},
    spicy:{te:'నిమ్మకాయలు తీసుకొని మంటల్లో దెంగు!',en:'Take the lemons and chuck them in the bloody fire!'}},
   {id:'chilli',icon:'🌶️',
    normal:{te:'ఇప్పుడు మిరపకాయలు మంటల్లో వెయ్యి!',en:'Now throw the chillies in the fire!'},
    spicy:{te:'మిరపకాయలు మంటల్లో వేసావా?',en:'Have you chucked the chillies in the fire yet?'}},
   {id:'clove',icon:'🟤',
-   normal:{te:'బిర్యానీలో మిగిలిన లవంగాలు మంటల్లో వెయ్యి!',en:'Throw in the cloves left over from the biryani!'},
+   normal:{te:'రాత్రి మీ అవ్వ తిన్న బిర్యానీలో లవంగాలు ఉంటాయి కదా, అవన్నీ తీసుకెళ్ళి ఆ మంటల్లో వెయ్యరా!',en:'You know the cloves from the biryani your granny ate last night? Throw them all in the fire!'},
    spicy:{te:'ఒరేయ్ సన్నాసి, లవంగాలు కూడా మంటల్లో దెంగు!',en:'Oi, you clown, chuck the bloody cloves in too!'}},
   {id:'feather',icon:'🪶',
-   normal:{te:'చివరిగా కాకి ఈక మంటల్లో వెయ్యి!',en:'Last one, throw the crow feather in the fire!'},
+   normal:{te:'చివరిగా అక్కడ ఎగిరే కాకుల ఈక ఒకటి తీసుకొని ఆ మంటల్లో వెయ్యి!',en:'Last one: take a feather from those flying crows and throw it in the fire!'},
    spicy:{te:'కాకి ఈక ఒకటి పీకి మంటల్లో దెంగు!',en:'Pluck that crow feather and chuck it in the damn fire!'}}
 ];
 

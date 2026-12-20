@@ -78,6 +78,13 @@ html{overflow-x:clip}
 @keyframes shout{from{transform:scale(.97)}to{transform:scale(1.05)}}
 .gift{display:grid;gap:8px;text-align:center;background:#12060ae0;border:2px solid #7d3328;border-radius:8px;padding:14px 16px}.gift h3{margin:0;font:400 23px/1.4 Ramabhadra,"Kohinoor Telugu",sans-serif;color:var(--haldi)}
 .gift small{font-size:15px;line-height:1.5;color:var(--ash)}a.btn{display:grid;place-content:center;text-decoration:none}
+.talker{--v:0;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}.talker.noface{display:block}
+.head{height:104px;overflow:hidden;border:2px solid #7d3328;border-radius:50%;background:radial-gradient(circle at 50% 40%,#5a1410,#16060a);position:relative}
+.head .mantrik{position:absolute;width:210px;left:50%;top:-14px;margin-left:-105px}
+.bubble{min-height:104px;display:grid;align-content:center;background:#12060ae8;border:2px solid #7d3328;border-radius:8px;padding:10px 14px}.noface .bubble{min-height:84px}
+.line.say{font-size:19px;line-height:1.5;color:#fff3dc;animation-duration:.2s}:lang(en) .line.say{font-size:17px}
+.mantra .line.say{font-size:20px}.talker.voice .head{border-color:var(--haldi);box-shadow:0 0 calc(var(--v)*26px) #ff3a10}
+.home .doll{width:min(38vw,150px)}
 /* the scene follows the voice: --v is its loudness, 0 to 1 */
 .scene{--v:0}
 .voice .jaw{animation:none;transform:scaleY(calc(.42 + var(--v)*1.15))}
