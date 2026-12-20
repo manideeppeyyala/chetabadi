@@ -7,7 +7,7 @@ const T = {
   moodH:'ఏ రకం మంత్రాలు కావాలి?',good:'మంచి మంత్రాలు',goodS:'తిట్టకుండా దీవించు',normal:'మామూలు మంత్రాలు',normalS:'చిన్న చిన్న కష్టాలు',spicy:'బూతు మంత్రాలు',spicyS:'వెధవ, సన్నాసి లెవెల్ తిట్లు',
   subH:'ఏ పని కోసం మంత్రం?',catH:'ఏం జరగాలి?',own:'సొంత మంత్రం',ownH:'నీ మంత్రం నువ్వే రాయి',ownP:'ఉదా: వాడి సాక్సు ఎప్పుడూ ఒకటే దొరకాలి',go:'మొదలు పెట్టు',
   shout:{m:'పశుపతీ! పశుపతీ!',f:'అమ్మా బొమ్మాలీ!'},laka:'లక లక లక లక లక లక!',items:['నిమ్మకాయ','మిరపకాయ','లవంగం','ఈక'],target:'ఓ బొమ్మా! {n} మీద పని మొదలుపెట్టు!',swaha:'స్వాహా!',
-  doneH:'చేతబడి పూర్తయింది!',doneP:'పని చేస్తుందా? అస్సలు చెయ్యదు. విరుగుడు కావాలంటే {n} కి ఒక బిర్యానీ కొనిపెట్టు.',again:'ఇంకో మంత్రం',other:'వేరే వాళ్ళకి',friend:'మన ఫ్రెండ్',mute:'సౌండ్'},
+  doneH:'చేతబడి పూర్తయింది!',doneP:'పని చేస్తుందా? అస్సలు చెయ్యదు. విరుగుడు కావాలంటే {n} కి ఒక బిర్యానీ కొనిపెట్టు.',again:'ఇంకో మంత్రం',other:'వేరే వాళ్ళకి',friend:'మన ఫ్రెండ్',mute:'సౌండ్',giftH:'మాంత్రికుల ఆర్గనైజేషన్‌కి దక్షిణ',giftP:'ఇవ్వాలనుకున్న వాళ్ళు ఏమైనా బహుమతులు ఇవ్వచ్చు. ₹16 నుండి ₹1016 వరకు, మీ ఇష్టం.',giftB:'🪔 దక్షిణ ఇవ్వు',giftN:'ఈ డబ్బు వెబ్‌సైట్ చేసినవాళ్ళకి వెళ్తుంది. ఇది విరాళం కాదు, పూజ కాదు. Topmate లో ManiaJobs పేరు కనిపిస్తుంది.'},
  en:{title:'Sarada Chetabadi',back:'← Back',
   rulesH:'Wait, great sorcerer! Hear this first',
   rules:['This is only for fun. It is not real black magic, and we have no ghosts on staff.','Got a real grudge? Not here. Have a chai and talk it out.','Only use a photo of a friend who would laugh at this. Never use it to bully anyone.','The photo stays on your phone. We never receive it.'],
@@ -15,8 +15,9 @@ const T = {
   moodH:'What kind of mantras?',good:'Good mantras',goodS:'Bless them instead',normal:'Normal mantras',normalS:'Small daily disasters',spicy:'Boothu mantras',spicyS:'Rude, at idiot-and-clown level',
   subH:'What is the mantra for?',catH:'What should happen?',own:'Write my own',ownH:'Write your own mantra',ownP:'Example: May they always find only one sock',go:'Begin',
   shout:{m:'Pasupathi! Pasupathi!',f:'Amma Bommali!'},laka:'Laka laka laka laka laka!',items:['Lemon','Chilli','Clove','Feather'],target:'O doll! Start working on {n}!',swaha:'Swaha!',
-  doneH:'Chetabadi complete!',doneP:'Will it work? Not at all. To undo it, buy {n} a biryani.',again:'Another mantra',other:'Someone else',friend:'my friend',mute:'Sound'}
+  doneH:'Chetabadi complete!',doneP:'Will it work? Not at all. To undo it, buy {n} a biryani.',again:'Another mantra',other:'Someone else',friend:'my friend',mute:'Sound',giftH:'Dakshina for the Mantrik Organisation',giftP:'Anyone who wants to can leave a gift. ₹16 to ₹1016, your choice.',giftB:'🪔 Give dakshina',giftN:'The money goes to the maker of this website. It is not a charity or a pooja. On Topmate you will see the name ManiaJobs.'}
 };
+const GIFT='https://topmate.io/maniajobs/2471122'; // ₹16 or more, the visitor picks the amount
 const S = {lang:'te',step:'lang',img:null,x:0,y:0,z:1,r:0,name:'',who:'m',mood:'normal',last:{},cat:null,sub:null,curse:null};
 const t = k => T[S.lang][k];
 const fill = s => { const n = S.name.trim()||t('friend');
@@ -52,6 +53,7 @@ function throwIn(from,fire,icon){if(calm)return;const a=from.getBoundingClientRe
   x.animate([{transform:'none'},{transform:`translate(${dx*.6}px,${dy-90}px) rotate(260deg) scale(1.25)`,offset:.6},{transform:`translate(${dx}px,${dy}px) rotate(520deg) scale(.3)`,opacity:.2}],{duration:560,delay:i*55,easing:'ease-in',fill:'both'}).finished.then(()=>x.remove(),()=>x.remove())}}
 
 /* ---------- screens ---------- */
+const gift=()=>el('section',{className:'gift'},el('h3',{},t('giftH')),el('p',{},t('giftP')),el('a',{className:'btn main',href:GIFT,target:'_blank',rel:'noopener',onclick:()=>FX.bell()},t('giftB')),el('small',{},t('giftN')));
 const BACK={rules:'lang',who:'rules',rise:'who',photo:'who',mood:'photo',cat:'mood',sub:'cat',own:'cat',ritual:()=>S.curse.id==='own'?'own':S.sub?'sub':'cat',done:'cat'};
 const back=()=>{const b=BACK[S.step];return typeof b==='function'?b():b};
 const go=step=>{hush();S.step=step;render();scrollTo(0,0)};
@@ -117,7 +119,7 @@ const screens={
   const c=CHANTS[Math.floor(Math.random()*CHANTS.length)];show([c[S.lang]]);
   setTimeout(async()=>{if(!alive())return;FX.bell();await perform(c.id,c[S.lang]);if(alive())order()},400);
   return[sc,m,el('div',{className:'tray'},...items),sw]},
- done:()=>[doll(),el('div',{className:'done stack'},el('h2',{},t('doneH')),el('p',{},fill(t('doneP')))),btn(t('again'),()=>go('cat'),'main'),btn(t('other'),()=>{Object.assign(S,{img:null,name:''});go('photo')})]
+ done:()=>[doll(),el('div',{className:'done stack'},el('h2',{},t('doneH')),el('p',{},fill(t('doneP')))),btn(t('again'),()=>go('cat'),'main'),btn(t('other'),()=>{Object.assign(S,{img:null,name:''});go('photo')}),gift()]
 };
 function render(){document.documentElement.lang=S.lang;document.title=t('title');
  app.className=S.step==='lang'?'home':S.step==='photo'&&S.img?'adjust':'';app.replaceChildren(...screens[S.step]());

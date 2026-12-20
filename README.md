@@ -48,6 +48,10 @@ A spooky, silly Telugu/English web app. Put a friend's photo on a cloth doll, pi
 - Sound button to mute everything. Sound pauses when the tab is hidden.
 - Crows and animation are switched off for people whose device asks for reduced motion.
 
+## Gifts
+
+The last screen links to a [Topmate page](https://topmate.io/maniajobs/2471122) where visitors can leave a voluntary tip, from ₹16. It is under the ManiaJobs account. It is not a charity donation and nothing is sold. Payment details are entered on Topmate, never on this site.
+
 ## Content rules
 
 - Boothu mantras stay at the వెధవ / సన్నాసి / గాడిద level. The boothu ritual orders also use దెంగు as slang for "throw", always about the item, never about the person. No sexual insults, family insults, caste or religious insults.
@@ -114,6 +118,7 @@ Apart from the `tuned-*` files, these are short film clips supplied by the site 
 | `mantras.js` | Every mantra, chant and the voice list |
 | `scene.js` | Background, crows, lightning, mantriks and fire |
 | `sound.js` | Sound effects and voice playback |
+| `thanks.html` | Thank-you page for people who leave a gift |
 | `app.js` | Screens, text in both languages, photo adjuster |
 | `cues.js` | Tuned voice files and their timing |
 | `voices.js` | Newer recordings added from the private studio |
@@ -135,6 +140,11 @@ Then open http://localhost:5188.
 Played through in desktop Chrome at phone size: language, photo adjust, sub-categories, ritual, finish, sound output, and both mantriks speaking in Telugu and English. Not yet tested on a real iPhone or Android phone.
 
 ## Changes
+
+### 20 December 2026: gifts
+
+- The last screen has an optional gift button (₹16 or more) that opens Topmate.
+- Added `thanks.html`, the page a giver gets after paying.
 
 ### 20 December 2026: the owner's voice
 
