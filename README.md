@@ -152,6 +152,7 @@ Played through in desktop Chrome at phone size: language, photo adjust, sub-cate
 - The mantrik now speaks on every screen, from the welcome to the goodbye.
 - Added three chants, two recorded mantras and new lemon, clove and feather orders.
 - Replaced the final screen with a full scene and the guru story.
+- Faster guide: lines follow each other without waiting for the echo, long laughs at the start are shortened, and each screen's lines load before you reach it.
 
 ### 20 December 2026: gifts
 

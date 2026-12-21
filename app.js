@@ -58,7 +58,7 @@ const voiceLine=(m,add,REACT,id,text,cls,{ready,above,hit}={})=>{const cue=CUES[
  words.forEach((w,i)=>p.append(i?' ':'',w));m.replaceChildren(...(above?[el('p',{className:'line'},above)]:[]),p);
  let isReady=false;const go1=()=>{if(!isReady){isReady=true;ready?.()}};
  if(!cue){words.forEach(w=>w.classList.add('lit'));go1();return hold(speak(id,text),muted?1200+text.length*45:1800)}
- const total=cue.say.reduce((n,[a,b])=>n+b-a,0),end=cue.say.at(-1)[1];
+ const total=cue.say.reduce((n,[a,b])=>n+b-a,0),end=cue.say.at(-1)[1],quick=cls==='say'?{skip:Math.max(0,cue.say[0][0]-.9),until:end+.3}:undefined;
  // start second of each word: by phrase when the counts fit the text on screen, else spread over the whole line
  const spread=(ws,[a,b])=>{const n=ws.reduce((k,w)=>k+w.textContent.length,0);let k=0;return ws.map(w=>{const x=a+(b-a)*k/n;k+=w.textContent.length;return x})};
  const known=(cue.words||[]).reduce((k,x)=>k+(x||0),0),free=words.length-known,fits=cue.words&&S.lang==='te'&&(cue.words.includes(null)?free>0:!free);let from=0;
@@ -68,17 +68,17 @@ const voiceLine=(m,add,REACT,id,text,cls,{ready,above,hit}={})=>{const cue=CUES[
  return hold(speak(id,text,(t)=>{words.forEach((w,i)=>{if(t>=at[i])w.classList.add('lit')});
   while(hits.length&&t>=hits[0][0]){const k=hits.shift()[1];hit?hit(k):REACT[k]?.()}
   while(ha.length&&t>=ha[0]){ha.shift();add('ha',170)}
-  if(t>=end)go1()}),muted?1200+text.length*45:1800).then(()=>{words.forEach(w=>w.classList.add('lit'));go1()})};
+  if(t>=end)go1()},quick),muted?1200+text.length*45:1800).then(()=>{words.forEach(w=>w.classList.add('lit'));go1()})};
 const adder=sc=>(c,ms)=>{sc.classList.remove(c);void sc.offsetWidth;sc.classList.add(c);if(ms)setTimeout(()=>sc.classList.remove(c),ms)};
 const sceneReact=add=>({drum(){FX.drum();add('thump',260)},fire(){add('flare',900)},crows(){flock(5);FX.caw(2)},lean(){add('lean',1500)},bolt(){lightning();FX.thunder();add('thump',300);add('flare',900)},shake(){add('wiggle',500)},fart(){FX.fart();add('thump',260)}});
 const glow=(target,ms=2600)=>{const b=typeof target==='string'?document.querySelector(target):target;if(!b||b.disabled)return;b.classList.add('hot');setTimeout(()=>b.classList.remove('hot'),ms)};
 // Says the lines of a screen one after another until the visitor moves on.
 async function recite(sc,m,ids,extra={}){const add=adder(sc),react={...sceneReact(add),button(){glow('#app .btn.main')},gift(){const g=document.querySelector('.gift');g?.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});glow('.gift .btn',5000)},...extra};
- for(const id of ids){if(!sc.isConnected)return;await voiceLine(m,add,react,id,TALK[id][S.lang],'say');if(sc.isConnected)await nap(250)}}
+ for(const id of ids){if(!sc.isConnected)return;await voiceLine(m,add,react,id,TALK[id][S.lang],'say');if(sc.isConnected)await nap(60)}}
 // A small talking mantrik with a speech bubble, for the screens before and after the ritual.
 function host(ids,{face=true,react,after}={}){const sc=el('section',{className:'talker'+(face?'':' noface')}),m=el('div',{className:'bubble',ariaLive:'polite'},el('p',{className:'line say'},'…'));
  if(face){const h=el('div',{className:'head'});h.innerHTML=mantrik(S.step==='lang'||S.step==='rules'?'m':S.who);sc.append(h)}sc.append(m);
- setTimeout(async()=>{await after;recite(sc,m,ids,react)},350);return sc}
+ setTimeout(async()=>{await after;recite(sc,m,ids,react)},80);return sc}
 
 /* ---------- screens ---------- */
 const gift=()=>el('section',{className:'gift'},el('h3',{},t('giftH')),el('p',{},t('giftP')),el('a',{className:'btn main',href:GIFT,target:'_blank',rel:'noopener',onclick:()=>FX.bell()},t('giftB')),el('small',{},t('giftN')));

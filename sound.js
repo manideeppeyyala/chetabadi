@@ -45,21 +45,21 @@ async function frighten(kind){const list=SCARES[kind],b=await buffer(list[kind==
  const n=ac.createBufferSource(),g=bus(kind==='girl'?.75:.6,kind==='girl');n.buffer=b;n.connect(g);scare=n;n.onended=()=>{scare=null};n.start()}
 const tunedFor=w=>Object.keys(CUES).map(id=>VOICES[`${id}-${w}`]).filter(Boolean);
 function loadClips(){const later=[...tunedFor('m'),...tunedFor('f')];for(const src of [...Object.values(VOICES),...Object.values(SCARES).flat()])if(!later.includes(src))buffer(src)}
-const early=ids=>ids.forEach(id=>VOICES[id+'-m']&&buffer(VOICES[id+'-m']));
-function loadVoice(){for(const src of tunedFor(S.who))buffer(src)}
+const early=ids=>Promise.all(ids.map(id=>VOICES[id+'-m']&&buffer(VOICES[id+'-m'])));
+async function loadVoice(){const mine=id=>VOICES[`${id}-${S.who}`]||VOICES[id+'-m'];await Promise.all([...FLOW.photo,...FLOW.adjust,...FLOW.mood].map(id=>mine(id)&&buffer(mine(id))));for(const src of tunedFor(S.who))buffer(src)}
 // Plays a voice and reports every frame: seconds so far and loudness 0..1. The mouth, arms and fire follow it.
-function play(buf,frame){return new Promise(done=>{const c=ctx(),n=c.createBufferSource(),g=c.createGain(),e=c.createGain(),an=c.createAnalyser(),d=new Float32Array(512);
+function play(buf,frame,{skip=0,until=Infinity}={}){return new Promise(fin=>{let over=false;const done=()=>{if(!over){over=true;fin()}};const c=ctx(),n=c.createBufferSource(),g=c.createGain(),e=c.createGain(),an=c.createAnalyser(),d=new Float32Array(512);
  n.buffer=buf;g.gain.value=1.1;e.gain.value=.7;n.connect(g).connect(c.destination);n.connect(e).connect(wet);n.connect(an);an.fftSize=512;
  const start=c.currentTime,sc=document.querySelector('.scene,.talker');let live=true,soft=0;
- const tick=()=>{if(!live)return;an.getFloatTimeDomainData(d);let x=0;for(const v of d)x+=v*v;soft=Math.max(Math.min(1,Math.sqrt(x/d.length)*2.7),soft*.8);sc?.style.setProperty('--v',soft.toFixed(2));frame?.(c.currentTime-start-(c.outputLatency||0),soft);requestAnimationFrame(tick)};
+ const tick=()=>{if(!live)return;an.getFloatTimeDomainData(d);let x=0;for(const v of d)x+=v*v;soft=Math.max(Math.min(1,Math.sqrt(x/d.length)*2.7),soft*.8);sc?.style.setProperty('--v',soft.toFixed(2));const t=c.currentTime-start-(c.outputLatency||0)+skip;frame?.(t,soft);if(t>=until)done();requestAnimationFrame(tick)};
  sc?.classList.add('voice');
  n.onended=()=>{live=false;sc?.style.setProperty('--v',0);sc?.classList.remove('voice');done()};
- current={stop(){g.gain.setTargetAtTime(0,c.currentTime,.05);e.gain.setTargetAtTime(0,c.currentTime,.05);n.stop(c.currentTime+.22)}};n.start();requestAnimationFrame(tick)})}
+ current={stop(){g.gain.setTargetAtTime(0,c.currentTime,.05);e.gain.setTargetAtTime(0,c.currentTime,.05);n.stop(c.currentTime+.22)}};n.start(0,skip);requestAnimationFrame(tick)})}
 function utter(text){return new Promise(done=>{const v=deviceVoice(S.lang);if(!v)return done();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;
  const f=S.who==='f';u.pitch=f?(FEMALE.test(v.name)?.85:1.25):(MALE.test(v.name)&&!FEMALE.test(v.name)?.6:.2);u.rate=f?.85:.75;
  const stop=setTimeout(done,12000);u.onend=u.onerror=()=>{clearTimeout(stop);done()};window._u=u;synth.speak(u)})}
 // Lines wait for each other, so quick taps never cut a mantra off.
-function speak(id,text,frame){const my=turn;return chain=chain.then(async()=>{if(my!==turn||muted)return;const b=await clip(id);if(my!==turn||muted)return;talking(true);await(b?play(b,(t,v)=>{if(my===turn)frame?.(t,v)}):text&&utter(text));if(my===turn)talking(false)})}
+function speak(id,text,frame,opt){const my=turn;return chain=chain.then(async()=>{if(my!==turn||muted)return;const b=await clip(id);if(my!==turn||muted)return;talking(true);await(b?play(b,(t,v)=>{if(my===turn)frame?.(t,v)},opt):text&&utter(text));if(my===turn)talking(false)})}
 
 function setMute(m){muted=m;if(m){hush();entrance.pause()}if(out)out.gain.value=m?0:.8}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hush();ac?.suspend()}else ac?.resume()});
@@ -71,7 +71,7 @@ const gate=document.querySelector('#gate');
 function enter(){if(muted||entering)return;entering=true;entrance.play().then(openGate,()=>{entering=false;if(!gate.dataset.open)gate.hidden=false})}
 // The mantrik greets the visitor once the entrance dialogue is over.
 let greet;const greeted=new Promise(r=>greet=r);
-function openGate(){if(gate.dataset.open)return;gate.dataset.open='1';early([...FLOW.first,...FLOW.rules]);if(muted)greet();setTimeout(greet,9000);if(gate.hidden)return;gate.classList.add('open');setTimeout(()=>{gate.hidden=true},1300)}
+function openGate(){if(gate.dataset.open)return;gate.dataset.open='1';early([...FLOW.first,...FLOW.rules]).then(()=>early([...FLOW.who,...FLOW.photo,...FLOW.adjust,...FLOW.mood]));if(muted)greet();setTimeout(greet,9000);if(gate.hidden)return;gate.classList.add('open');setTimeout(()=>{gate.hidden=true},1300)}
 // The door always opens on a click, even if the dialogue cannot play.
 gate.addEventListener('click',()=>setTimeout(openGate,250));
 entrance.onplaying=()=>{if(out&&!muted)out.gain.value=.25};
